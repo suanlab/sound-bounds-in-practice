@@ -24,6 +24,7 @@ from pathlib import Path
 from typing import Any
 
 from experiments.scripts.audit_common import Check, _dig
+from experiments.scripts.audit_r8_numbers import r8_checks
 from experiments.scripts.render_heldout_section import render as render_heldout
 from experiments.scripts.render_icde_tables import (
     DIRECTION_SOURCES,
@@ -2620,7 +2621,10 @@ def main() -> None:
         logger.info("%s %-34s %r", "ok  " if found else "MISS", label, row)
         if not found:
             failures.append(label)
-    total = len(CHECKS) + len(rows)
+    # Numbers added by revision r8 (learned estimators, observable premise, build cost).
+    n_r8, r8_failures = r8_checks(args.paper.read_text())
+    failures += r8_failures
+    total = len(CHECKS) + len(rows) + n_r8
     if failures:
         logger.error("%d of %d absent: %s", len(failures), total, failures)
         sys.exit(1)

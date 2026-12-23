@@ -1,0 +1,10 @@
+{
+ "note": "Statistics build time and size of the upper bounds on STATS, copied from the LpBound artifact's own result files (commit ee01ad5); not measured by us.",
+ "sources": {
+  "lpbound_seconds": "results/statistics_computation_time/lpbound.txt (block 'LpBound', line 'stats')",
+  "safebound_seconds": "results/statistics_computation_time/safebound.txt (line 'Stats')",
+  "lpbound_mb": "results/space_usage/lpbound.txt (line 'stats')",
+  "safebound_mb": "results/space_usage/safebound.txt (line 'stats')"
+ },
+ "stats": {"lpbound_seconds": 33.5, "safebound_seconds": 32.1, "lpbound_mb": 4.760928, "safebound_mb": 5.94}
+}

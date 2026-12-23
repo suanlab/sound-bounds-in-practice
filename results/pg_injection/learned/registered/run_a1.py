@@ -1,0 +1,10 @@
+"""A1 driver: the unchanged harness (experiments.pg_injection.inject_plans) pointed at the Han-derived
+estimate directory. All CLI arguments pass through to inject_plans.main()."""
+from __future__ import annotations
+from pathlib import Path
+import experiments.pg_injection.inject_plans as ip
+
+D = Path("research/breakthrough/jan/a1/estimates")
+ip.WORKLOAD_PATHS["stats"] = (D, ip.SUBQUERIES, ip.QUERIES, "stats")
+if __name__ == "__main__":
+    ip.main()

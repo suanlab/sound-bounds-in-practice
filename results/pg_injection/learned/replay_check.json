@@ -1,0 +1,39 @@
+{
+ "bayescard": {
+  "same": 143,
+  "differ": 3,
+  "differ_q": [
+   37,
+   47,
+   48
+  ]
+ },
+ "deepdb": {
+  "same": 142,
+  "differ": 4,
+  "differ_q": [
+   32,
+   37,
+   47,
+   49
+  ]
+ },
+ "flat": {
+  "same": 142,
+  "differ": 4,
+  "differ_q": [
+   32,
+   37,
+   47,
+   49
+  ]
+ },
+ "neurocard": {
+  "same": 144,
+  "differ": 2,
+  "differ_q": [
+   37,
+   44
+  ]
+ }
+}

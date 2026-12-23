@@ -1,0 +1,102 @@
+{
+  "native->native_raw": {
+    "point": 1.0,
+    "ci_low": 1.0,
+    "ci_high": 1.0,
+    "n_rows": 143,
+    "n_clusters": 143,
+    "replicates": 10000,
+    "replicates_dropped": 0,
+    "n": 143
+  },
+  "native->native_bi": {
+    "point": 1.0430903912002514,
+    "ci_low": 0.9869617940906087,
+    "ci_high": 1.1380544279625964,
+    "n_rows": 143,
+    "n_clusters": 143,
+    "replicates": 10000,
+    "replicates_dropped": 0,
+    "n": 143
+  },
+  "native->bayescard_raw": {
+    "point": 1.1273004458543097,
+    "ci_low": 1.0255013908164288,
+    "ci_high": 1.306107132440044,
+    "n_rows": 143,
+    "n_clusters": 143,
+    "replicates": 10000,
+    "replicates_dropped": 0,
+    "n": 143
+  },
+  "native->bayescard_bi": {
+    "point": 1.1450022978088348,
+    "ci_low": 1.0431226214247056,
+    "ci_high": 1.325277088600609,
+    "n_rows": 143,
+    "n_clusters": 143,
+    "replicates": 10000,
+    "replicates_dropped": 0,
+    "n": 143
+  },
+  "native->deepdb_raw": {
+    "point": 1.0197397011831408,
+    "ci_low": 0.9199696673826601,
+    "ci_high": 1.1566191728800317,
+    "n_rows": 143,
+    "n_clusters": 143,
+    "replicates": 10000,
+    "replicates_dropped": 0,
+    "n": 143
+  },
+  "native->deepdb_bi": {
+    "point": 1.0813785559968907,
+    "ci_low": 0.9906832710705802,
+    "ci_high": 1.2176366445065485,
+    "n_rows": 143,
+    "n_clusters": 143,
+    "replicates": 10000,
+    "replicates_dropped": 0,
+    "n": 143
+  },
+  "native->flat_raw": {
+    "point": 1.0138565122234833,
+    "ci_low": 0.9142384131242729,
+    "ci_high": 1.1138043486468534,
+    "n_rows": 143,
+    "n_clusters": 143,
+    "replicates": 10000,
+    "replicates_dropped": 0,
+    "n": 143
+  },
+  "native->flat_bi": {
+    "point": 1.0873239949714975,
+    "ci_low": 1.003719936825687,
+    "ci_high": 1.2173897350317575,
+    "n_rows": 143,
+    "n_clusters": 143,
+    "replicates": 10000,
+    "replicates_dropped": 0,
+    "n": 143
+  },
+  "native->neurocard_raw": {
+    "point": 0.7793807086524158,
+    "ci_low": 0.6206630129634982,
+    "ci_high": 0.9465056164288905,
+    "n_rows": 143,
+    "n_clusters": 143,
+    "replicates": 10000,
+    "replicates_dropped": 0,
+    "n": 143
+  },
+  "native->neurocard_bi": {
+    "point": 1.0663962631955415,
+    "ci_low": 0.9686892618726348,
+    "ci_high": 1.2017057020845958,
+    "n_rows": 143,
+    "n_clusters": 143,
+    "replicates": 10000,
+    "replicates_dropped": 0,
+    "n": 143
+  }
+}

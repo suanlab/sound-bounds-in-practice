@@ -1,8 +1,4 @@
-# Sound Cardinality Bounds in Practice: Guards, Estimates, and Plan Certificates — code and data
-
-Reproducibility package for the PVLDB Vol. 20 (VLDB 2027) Experiment, Analysis & Benchmark submission of the
-same title (Suan Lee, Semyung University; Jinho Kim, Kangwon National University; Eenjun Hwang, Korea University). The paper's LaTeX source is included (`docs/vldb_2027/paper.tex`,
-`paper.bbl`); the PDF is the one submitted to PVLDB. The submitted version is tagged `pvldb2027-submission-r7`.
+# Supplemental material — "Sound Cardinality Bounds in Practice: Guards, Estimates, and Plan Certificates [Experiment, Analysis & Benchmark]" (PVLDB Vol. 20 / VLDB 2027)
 
 The directory `docs/icde_2027/` keeps its name from an earlier, never-submitted target: the hash files of the
 frozen predictions and the pre-registration record those paths.
@@ -10,15 +6,17 @@ frozen predictions and the pre-registration record those paths.
 ## Start here
 | File | What it is |
 |---|---|
-| `docs/vldb_2027/paper.tex`, `paper.bbl` | the submission's source (PVLDB template; builds with `pdflatex`/`bibtex` in that directory) |
 | `docs/icde_2027/REPRODUCE.md` | every number → command → output file |
 | `docs/icde_2027/CLAIMS_EVIDENCE.md` | every claim → value, interval, status (post-hoc items marked) |
+| `docs/vldb_2027/paper.tex`, `paper.pdf` | the submission (PVLDB template) |
 | `docs/AUDIT_REPAIR_LOG.md`, `results/SUPERSEDED.md` | defects in our own pipeline and the results they invalidated |
 | `docs/c4_preregistration.md` | the pre-registered plan-certificate study whose two rules failed (one unattainable by construction, one at the sample rate used) |
 | `docs/icde_2027/PREDICTIONS.md`, `PREDICTIONS_RESULTS.md` | predictions frozen before the post-hoc mechanism analyses, and how each fared |
 | `docs/icde_2027/PREREGISTRATION_JOBRANGE*.md` | the held-out JOB-range pre-registration and its two addenda (each with a `.sha256` file); results in `results/heldout_jobrange/confirmatory_results.json` |
 | `docs/vldb_2027/PREDICTIONS_PG16*.md` | predictions frozen for the PostgreSQL 16 replication and how each fared; results in `results/pg_injection/pg16*/` |
 | `docs/vldb_2027/PREDICTIONS_S3.md`, `S3_DESIGN.json` | the registered six-block re-measurement of the small runtime effects and the sampling cost (hashes in `PREDICTIONS_S3.sha256`); results and table in `results/pg_injection/s3/` (`s3_summary.json`, `S3_TABLE.md`) |
+| `results/pg_injection/learned/registered/PREREG.md`, `../RESULTS.md` | the registered run of four learned estimators on STATS-CEB (Section 6.4, Table 9): predictions, the scripts as executed (hashes in `PREREG.sha256`), and how each prediction fared |
+| `results/plan_certificate/observable/RESULTS.md` | certificates under a non-emptiness premise that needs no ground truth (Section 5.3) |
 | `docs/vldb_2027/REPRODUCE.md`, `REVISION_EXPERIMENTS.md` | landing page for reproducing this version; analyses added in revision |
 | `experiments/pg_injection/joinrel_log/`, `docker16/` | the extension that reads PostgreSQL's in-context sub-plan estimates on a stock server, and the PostgreSQL 16 image |
 
@@ -33,6 +31,8 @@ pytest tests/
 - Execution (both execution tables, the replication table, the per-query figure): `results/pg_injection/v3/` — one run per benchmark covering every
   source and policy; `results/pg_injection/s3/` re-measures 61 STATS-CEB queries in six independent blocks (Limitations). `results/pg_injection/v2/` is superseded (see `results/SUPERSEDED.md`). The older `results/pg_injection/inject_plans*.jsonl` and `injection_summary*.json`
   are superseded (different load, τ = 2) and kept only for provenance.
+- Learned estimators on STATS-CEB (Table 9): `results/pg_injection/learned/`, a separate run with its own
+  native and true-size baselines (`stats_inject_learned.jsonl`, `summary.json`, `judge.json`, `judge_cout.json`).
 - Plan certificates: `results/plan_certificate/plan_certificate_joint_pg_r025.json` (PostgreSQL's
   in-engine samples); the registered study used our own sampler (`plan_certificate.json`).
 - Tables with many cells are generated, not typed: `python -m experiments.scripts.render_icde_tables`
@@ -58,15 +58,21 @@ training code (`src/models/`, `src/training/`), the CEG configuration estimators
 `experiments/scripts/` belong to that earlier work; they are kept, with their tests, for provenance.
 
 ## Third-party components and licences
-None of the following is redistributed, except the held-out JOB-range sub-plan list
+None of the following is redistributed, except (a) the held-out JOB-range sub-plan list
 (`results/heldout_jobrange/jobrange_heldout_subqueries.csv`), a 200-query subset of the LpBound
-artifact's, under that artifact's MIT licence (`LICENSES/LpBound-MIT.txt`). Each component is
+artifact's, and the per-query estimates, bounds and true sizes taken from that artifact inside our
+result files, under its MIT licence (`LICENSES/LpBound-MIT.txt`); and (b) row counts derived from the
+learned-estimator estimates that Han et al. publish with the STATS-CEB benchmark, which appear as
+planner row estimates inside the executed plans of `results/pg_injection/learned/stats_inject_learned.jsonl`
+(attributed to that benchmark, commit `670cb8d`). The estimate files themselves are not included:
+`experiments.pg_injection.learned_build_estimates` rebuilds them from the benchmark's repository, and
+`results/pg_injection/learned/MANIFEST.json` holds their hashes. Each component is
 referenced by version or commit and keeps its own licence. Our own code is under the MIT licence
 (`LICENSE`).
 - **LpBound artifact** (`github.com/fdbresearch/LpBound`, commit `ee01ad5`):
   MIT licence. We use its published estimates, bounds and true cardinalities.
 - **STATS-CEB benchmark** (`github.com/Nathaniel-Han/End-to-End-CardEst-Benchmark`, commit `670cb8d`): the repository has no licence
-  file. We reference its PostgreSQL patch, workloads and data rather than redistributing them;
+  file. We reference its PostgreSQL patch, workloads, data and per-call learned estimates rather than redistributing them;
   `experiments/pg_injection/docker/Dockerfile` is adapted from its Dockerfile (changes: `-O2`, archived
   Debian sources, pinned `pg_hint_plan` commit).
 - **PostgreSQL 13.1**: PostgreSQL Licence; downloaded and checksum-verified by

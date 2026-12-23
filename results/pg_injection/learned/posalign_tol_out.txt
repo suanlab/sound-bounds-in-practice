@@ -1,0 +1,2 @@
+{'bayescard_agree': 1520, 'bayescard_disagree': 0, 'positions_without_lpbound_bayescard': 1083}
+[]

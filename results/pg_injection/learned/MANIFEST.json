@@ -1,0 +1,9 @@
+{
+ "bayescard_subquery_estimations.csv": "d51f227064bf42f5d6a156157bfd5857ec646e510723dcd61ceccfe17db8313d",
+ "deepdb_subquery_estimations.csv": "3dc3af5055f6b834ad3474d02ac99dc43585912dc861d5d227092e107f266385",
+ "flat_subquery_estimations.csv": "57afb50da8183f744a1ddb3028caa6e5192896c7d8e5b072ee3469f18dff7fa7",
+ "neurocard_subquery_estimations.csv": "d837fb83fc4d350e356e1b840c89d299b3c30e5bddfcb20c3b3e3d90030a2ae9",
+ "lpbound_subquery_estimations.csv": "8d70f6e1674d3df8a28ef7847652e06408756c470021ac29aff7cdcae5bfac16",
+ "truecardinality_subquery_estimations.csv": "f845b5b68d127cde6ba4a3622373f213558d54e959e997c39203559aa1bf51fa",
+ "source_han_commit": "670cb8d"
+}

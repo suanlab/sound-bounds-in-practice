@@ -15,6 +15,7 @@ Certificates [Experiment, Analysis & Benchmark]*).
    python -m experiments.scripts.audit_icde_numbers             # every headline number vs results/
    python -m experiments.scripts.review_checks --output /tmp/review_checks.json   # byte-identical to results/review/
    for f in docs/icde_2027/*.sha256 docs/vldb_2027/*.sha256; do sha256sum -c "$f"; done   # frozen registrations
+   (cd results/pg_injection/learned/registered && sha256sum -c --ignore-missing PREREG.sha256)   # learned-estimator registration
    ```
    The audit re-derives each number from `results/`; it rejects sources listed in
    `results/SUPERSEDED.md` and does not re-run any measurement.
@@ -30,7 +31,27 @@ Certificates [Experiment, Analysis & Benchmark]*).
    python -m experiments.scripts.s3_analysis            # registered verdicts -> results/pg_injection/s3/s3_summary.json
    python -m experiments.scripts.s3_report              # supplement table -> results/pg_injection/s3/S3_TABLE.md
    ```
-5. **Pre-registrations and frozen predictions:** `docs/icde_2027/PREREGISTRATION_JOBRANGE*.md`,
+   The learned-estimator run (Section 6.4, Table 9) needs the STATS-CEB benchmark's repository at commit
+   `670cb8d` under `external/End-to-End-CardEst-Benchmark` for the estimates of Han et al.:
+   ```bash
+   python -m experiments.pg_injection.learned_callseq           # planner's join-size calls per query (needs the 13.1 server) -> callseq_rows.json
+   python -m experiments.pg_injection.learned_posalign          # offline: Han's lines align with the calls by position
+   python -m experiments.pg_injection.learned_build_estimates   # offline: one value per sub-plan -> experiments/pg_injection/build/han_estimates/, hashes in MANIFEST.json
+   python -m experiments.pg_injection.learned_direction         # offline: direction and q-error (Table 9, "Under")
+   python -m experiments.pg_injection.learned_replay_check      # planning only: same plan as Han's per-call replay
+   python -m experiments.pg_injection.learned_run --estimators native,bayescard,deepdb,flat,neurocard \
+       --native-csv results/pg_injection/v2/native_incontext_estimations.csv --tau 1 --always-reps --max-load 60 \
+       --output results/pg_injection/learned/stats_inject_learned.jsonl                      # executes; about 8 h
+   python -m experiments.pg_injection.analyze_injection --runs results/pg_injection/learned/stats_inject_learned.jsonl \
+       --output results/pg_injection/learned/summary.json --workload stats
+   python -m experiments.pg_injection.learned_vs_native         # -> judge.json (against native plans; sensitivities)
+   python -m experiments.pg_injection.learned_vs_native_cout    # -> judge_cout.json (true C_out against native plans)
+   ```
+   All outputs are in `results/pg_injection/learned/`. The scripts as executed for the registered run are kept
+   byte-identical in `results/pg_injection/learned/registered/` (they write to our working paths; the modules
+   above are the same code with repository paths). `PREREG.sha256` there also lists the six estimate files:
+   after `learned_build_estimates`, their hashes equal those in `MANIFEST.json`.
+5. **Pre-registrations and frozen predictions:** `results/pg_injection/learned/registered/PREREG.md` (learned estimators), `docs/icde_2027/PREREGISTRATION_JOBRANGE*.md`,
    `docs/icde_2027/PREDICTIONS*.md`, `docs/vldb_2027/PREDICTIONS_PG16*.md` and `docs/vldb_2027/PREDICTIONS_S3.md`
    (with `S3_DESIGN.json`), each with its SHA-256 file. The S3 runner checks its hashes before it starts.
 6. **Environment:** CPython 3.10.12, `requirements-lock.txt` (sha256 prefix `9ef8f5ad30c55ded`). PostgreSQL images are
