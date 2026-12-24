@@ -21,7 +21,7 @@
 
 \renewcommand\vldbdoi{XX.XX/XXX.XX}
 \renewcommand\vldbpages{XXX-XXX}
-\renewcommand\vldbavailabilityurl{https://github.com/suanlab/sound-bounds-in-practice/tree/pvldb2027-submission-r8}
+\renewcommand\vldbavailabilityurl{https://github.com/suanlab/sound-bounds-in-practice/tree/pvldb2027-submission-r9}
 
 \usepackage{booktabs}
 \setlength{\emergencystretch}{2em}
@@ -59,35 +59,33 @@ Certificates [Experiment, Analysis \& Benchmark]}
 \begin{abstract}
 Sound join-size bounds are proposed as guards against bad cardinality
 estimates. We measure what LpBound, SafeBound and a sampled lower bound buy
-for estimates, plan certificates and execution, on STATS-CEB and JOB-light,
-and find that the answer depends more on the estimator and consumer a bound
-meets than on the bound. First, a guard repairs only the direction it sees:
-underestimated queries range from 5\%
-to 97\%, an upper bound helps only those that overestimate, and tightness
-decides which it reaches; the sample behind the lower bound is worth more as an estimate than as a guard
-(95th-percentile $q$-error 1.72 against 288). Second, treating plans as independent,
-our pre-registered certificate certified nothing; a joint certificate
-defined afterwards, accounting for shared sub-plans, certifies a plan within $2\times$ of optimal
-$C_{\mathrm{out}}$ on 41\% of STATS-CEB and 52\% of JOB-light queries where
-plan choice matters (25\% and 10\% samples), none without a lower bound; on
-STATS-CEB, plans certified with the 10\% sample beat PostgreSQL's own where the
-choice matters ($1.32\times$) until the sample is paid for. Third,
-in execution the upper guard speeds up plans on the PostgreSQL estimates
-published with LpBound $3.08\times$ on STATS-CEB, and the floor on JOB-light
-($1.38\times$), yet guarded plans do not beat PostgreSQL's own
-($0.95$--$1.06\times$ and $0.79$--$0.83\times$). In a pre-registered run of
-four learned estimators on STATS-CEB, the upper guard speeds up only
-NeuroCard's plans ($1.38\times$) and the floor the other three's
-($1.05$--$1.08\times$); against our prediction, guarded BayesCard plans beat
-PostgreSQL's own ($1.26\times$). For our PostgreSQL 13.1
-instance's estimates guards change little ($1.01$--$1.09\times$): the bracket
-sees their errors but is too wide; in a synthetic experiment, one within
-$2\times$ of the truth recovers 71\% of the headroom. These small effects held
-in six registered blocks on STATS-CEB. On PostgreSQL 16, guards on its own estimates
-gained $1.14\times$ of a $1.40\times$ headroom, above our prediction, in one
-run per version. On held-out JOB-range queries, a pre-registered test confirms four of five testable predictions, on
-after-execution certificates and plan changes. We release the harness and
-measurements and report our pipeline's defects.
+for estimates, plan certificates and execution in PostgreSQL, on STATS-CEB and
+JOB-light, and find that the answer depends more on the estimator and consumer
+a bound meets than on the bound. First, a guard repairs only the direction it
+sees: underestimated queries range from 5\% to 97\%, an upper bound helps only
+those that overestimate, and tightness decides which it reaches; the sample
+behind the lower bound is worth more as an estimate than as a guard
+(95th-percentile $q$-error 1.72 against 288). Second, treating plans as
+independent, our pre-registered certificate certified nothing; a joint
+certificate defined afterwards certifies a left-deep plan within $2\times$ of
+the best left-deep $C_{\mathrm{out}}$ on 41\% of STATS-CEB and 52\% of
+JOB-light queries where plan choice matters (25\% and 10\% samples), none
+without a lower bound, and on 29\% and 11\% once the final result, which all
+plans share, is left out of the cost; on STATS-CEB, certified plans run as fast as
+PostgreSQL's own, but sampling for them costs more than it saves. Third, in
+execution guards follow the direction of error. On the PostgreSQL estimates
+published with LpBound, which are not our instance's and are strongly biased,
+the upper guard speeds up plans $3.08\times$ on STATS-CEB, yet only to the
+speed of PostgreSQL's own plans. In a pre-registered run of four learned
+estimators on STATS-CEB, the upper guard speeds up only NeuroCard's plans
+($1.38\times$) and the floor the other three's ($1.05$--$1.08\times$). For our
+PostgreSQL 13.1 instance's estimates guards change little
+($1.01$--$1.09\times$): the bracket sees their errors but is too wide.
+Most plan-level analyses are post hoc and each timing comes from
+one run on a shared host; the small effects held in six registered blocks.
+On held-out JOB-range queries, a pre-registered test confirms four of five
+testable predictions, on after-execution certificates and plan changes. We
+release the harness and measurements and report our pipeline's defects.
 \end{abstract}
 
 \maketitle
@@ -123,9 +121,10 @@ costs a third of an executed exact count, a tenth on expensive sub-plans
 \item \emph{Plan certificates.} Interval reasoning that treats plans as
 independent certifies nothing, as our pre-registered study found; a joint
 certificate, defined post hoc, that accounts for shared sub-plans certifies a
-plan within $2\times$ of optimal $C_{\mathrm{out}}$ for 41--52\% of the
-queries where the choice matters (25\% and 10\% samples), and only with a
-lower bound; on STATS-CEB the plans certified with the 10\% sample run faster
+left-deep plan within $2\times$ of the best left-deep $C_{\mathrm{out}}$ for
+41--52\% of the queries where the choice matters (25\% and 10\% samples;
+29\% and 11\% without the final result, which all plans share), and only
+with a lower bound; on STATS-CEB the plans certified with the 10\% sample run faster
 than PostgreSQL's own where the choice matters, but with our sampler, sampling
 for them costs more than it saves
 (Section~\ref{sec:certificates}).
@@ -144,9 +143,8 @@ measurements, a protocol that counts every query once and checks every ground
 truth against the engine, and the analyses that tell the three uses apart. We
 also report how our own earlier results failed (Section~\ref{sec:lessons}).
 Most plan-level mechanisms we report
-were analysed after the fact; a pre-registered test on held-out JOB-range
-queries confirms four of five testable predictions about them, on certifying a
-plan after execution and on plan changes (Section~\ref{sec:heldout}).
+were analysed after the fact; a pre-registered test on held-out queries
+covers two of them (Section~\ref{sec:heldout}).
 \section{Background and Related Work}
 \label{sec:related}
 
@@ -353,7 +351,8 @@ a timed-out sample or native plan; selective sampling the 136 with a timed
 native plan; the oracle's sampling price the 57 queries certified at $r{=}0.10$;
 certifying after execution 137 STATS-CEB and 67 JOB-light queries; and the guard
 funnel all 146. Analyses added after we saw a result are
-labelled \emph{post-hoc} where they appear.
+labelled \emph{post-hoc} where they appear. We report many intervals and
+adjust none for multiplicity; one that barely excludes parity is suggestive.
 \section{Cardinality Level}
 \label{sec:cardinality}
 
@@ -1325,8 +1324,9 @@ afterwards. The guard funnel had no prediction. The held-out test
 (Section~\ref{sec:heldout}) confirms only the certificate after execution and
 the plan-change trend; the proposition's consequences, $\rho$, the oracle's
 price, the witness floor and the 71\% have no confirmatory test. Our
-registrations were frozen and hashed before the measurements but not
-deposited with a public registry. The sample's cost
+registrations were frozen before the measurements (with hash files, except
+the first, of Section~\ref{sec:certificates}) but not deposited with a public
+registry: the hashes fix their content, and their timing rests on our word. The sample's cost
 is charged per sub-plan, not amortized across queries, which a deployment
 might do, and the costs of selective sampling and of the certified plans with
 their sampling combine times from different runs, which time the same native
@@ -1375,18 +1375,18 @@ and report, and are responsible for all content.
 \looseness=-1
 Code, results and provenance are public at
 \url{https://github.com/suanlab/sound-bounds-in-practice} (MIT licence; the
-submitted version is tagged \texttt{pvldb2027-submission-r8}, with the paper's
+submitted version is tagged \texttt{pvldb2027-submission-r9}, with the paper's
 source): the harness, every per-query result as JSON, and the
 analysis scripts.
 \texttt{docs/vldb\_2027/REPRODUCE.md} maps each number in the paper to the
-command that produces it, and \texttt{audit\_icde\_numbers} re-derives the headline numbers
-from the results and checks them against the \LaTeX{} source. Re-running needs
+command that produces it, and \texttt{audit\_icde\_numbers} checks the headline numbers in the
+\LaTeX{} source against the result files. Re-running needs
 the public STATS and IMDb data, the LpBound artifact~\cite{zhang2025lpbound}
 for estimates and truth, and the STATS-CEB benchmark's PostgreSQL
 patch~\cite{han2021cardest}; Dockerfiles for it and for PostgreSQL 16 with
 the \texttt{joinrel\_log} extension are included. Third-party code and data are referenced by commit, not redistributed, except
-values from the LpBound artifact (MIT licence) and from Han et al.'s estimates
-inside our result files, and a held-out JOB-range sub-plan list.
+an adapted Dockerfile, values from the LpBound artifact (MIT licence) and from
+Han et al.'s estimates inside our result files, and a held-out sub-plan list.
 
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{../references}

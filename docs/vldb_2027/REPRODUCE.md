@@ -17,7 +17,7 @@ Certificates [Experiment, Analysis & Benchmark]*).
    for f in docs/icde_2027/*.sha256 docs/vldb_2027/*.sha256; do sha256sum -c "$f"; done   # frozen registrations
    (cd results/pg_injection/learned/registered && sha256sum -c --ignore-missing PREREG.sha256)   # learned-estimator registration
    ```
-   The audit re-derives each number from `results/`; it rejects sources listed in
+   The audit reads each number from the result summaries in `results/` and requires it in the LaTeX source; it rejects sources listed in
    `results/SUPERSEDED.md` and does not re-run any measurement.
 4. **Re-measure** (hours to days; needs Docker, the public STATS and IMDb data and the LpBound artifact):
    the PostgreSQL 13.1 harness (`experiments/pg_injection/`, build steps in the command map) and the
@@ -48,9 +48,17 @@ Certificates [Experiment, Analysis & Benchmark]*).
    python -m experiments.pg_injection.learned_vs_native_cout    # -> judge_cout.json (true C_out against native plans)
    ```
    All outputs are in `results/pg_injection/learned/`. The scripts as executed for the registered run are kept
-   byte-identical in `results/pg_injection/learned/registered/` (they write to our working paths; the modules
-   above are the same code with repository paths). `PREREG.sha256` there also lists the six estimate files:
-   after `learned_build_estimates`, their hashes equal those in `MANIFEST.json`.
+   byte-identical in `results/pg_injection/learned/registered/`; they write to our working paths
+   (`research/breakthrough/jan/…`), which do not exist in this repository. The modules above are edited
+   copies of them: repository paths, reformatting, lint fixes (unused imports, variable names) and, for
+   two, an argument parser. They are not byte-equivalent to the registered scripts. What we checked
+   (besides `tests/unit/test_learned_run.py`, which recomputes the summaries' point estimates from the raw run file):
+   on 2026-12-24 every module except `learned_run` (the 8-hour execution) was re-run from the repository
+   paths and its output was byte-identical to the published file.
+   `PREREG.sha256` also lists six estimate files that are not in the repository (Han et al.'s estimates are
+   not redistributed), so `sha256sum -c` verifies five files here; after `learned_build_estimates` the six
+   rebuilt files have the hashes recorded in `MANIFEST.json`, which equal those in `PREREG.sha256`.
+   `analyze_injection` and `learned_vs_native_cout` need `external/LpBound` (true cardinalities).
 5. **Pre-registrations and frozen predictions:** `results/pg_injection/learned/registered/PREREG.md` (learned estimators), `docs/icde_2027/PREREGISTRATION_JOBRANGE*.md`,
    `docs/icde_2027/PREDICTIONS*.md`, `docs/vldb_2027/PREDICTIONS_PG16*.md` and `docs/vldb_2027/PREDICTIONS_S3.md`
    (with `S3_DESIGN.json`), each with its SHA-256 file. The S3 runner checks its hashes before it starts.

@@ -257,13 +257,13 @@ def r8_checks(tex: str) -> tuple[int, list[str]]:
     )
     three_native = [bi_native[s]["point"] for s in ("bayescard", "flat", "deepdb")]
     require("a1 three exceed the predicted 1.10", min(three_native) > 1.10)
+    # r9: the abstract no longer quotes BayesCard's lead; the conclusion states it.
     check(
-        "abstract a1 vs native",
-        f"against our prediction, guarded BayesCard plans beat PostgreSQL's own "
-        f"(${bi_native['bayescard']['point']:.2f}\\times$)",
+        "conclusion a1 vs native",
+        "guarded BayesCard plans beat PostgreSQL's own, against our prediction",
     )
     require(
-        "abstract a1 bayescard robust",
+        "conclusion a1 bayescard robust",
         bi_native["bayescard"]["ci_low"] > 1
         and judge["start_load_le_30"]["native->bayescard_bi"]["ci_low"] > 1
         and cout["native->bayescard_bi"]["ci_low"] > 1,
@@ -307,9 +307,10 @@ def r8_checks(tex: str) -> tuple[int, list[str]]:
 
     # --- the tag named in the text
     require(
-        "tag r8 named twice, r7 nowhere",
-        paper.count("pvldb2027-submission-r8") == 2
-        and "pvldb2027-submission-r7" not in paper,
+        "tag r9 named twice, earlier tags nowhere",
+        paper.count("pvldb2027-submission-r9") == 2
+        and "pvldb2027-submission-r7" not in paper
+        and "pvldb2027-submission-r8" not in paper,
     )
 
     return n_checks, failures

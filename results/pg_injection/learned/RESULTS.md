@@ -82,7 +82,9 @@ The registered sensitivity (drop `high_load` queries) is empty: none was flagged
 ## Deviations from the registration
 
 - `guarded_vs_native` hardcodes the `postgres_*` policies and the v3 file name, so it cannot read this run. `learned_vs_native` computes the same statistic (geo-mean of native / policy, query-clustered bootstrap, 10,000 replicates, seed 0) for the A1 policies.
-- `PREREG.sha256` re-verified on 2026-12-23: all 11 files OK.
+- `PREREG.sha256` re-verified on 2026-12-23 in our working tree: all 11 files OK. In this repository only 5 of the 11 are present; the 6 estimate files are not redistributed and must be rebuilt (`experiments.pg_injection.learned_build_estimates`; hashes in `MANIFEST.json`).
+- `registered/PREREG.md` and the registered scripts name our working paths (`research/breakthrough/jan/a1/…`); the same files are here under `results/pg_injection/learned/`.
+- The freeze time in `PREREG.sha256` is our own statement. The registration was not deposited with a public registry.
 
 ## Timeouts (300 s cap), per policy
 

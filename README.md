@@ -8,7 +8,7 @@ frozen predictions and the pre-registration record those paths.
 |---|---|
 | `docs/icde_2027/REPRODUCE.md` | every number → command → output file |
 | `docs/icde_2027/CLAIMS_EVIDENCE.md` | every claim → value, interval, status (post-hoc items marked) |
-| `docs/vldb_2027/paper.tex`, `paper.pdf` | the submission (PVLDB template) |
+| `docs/vldb_2027/paper.tex` | the submission's source (PVLDB template). The supplement archive also holds `paper.pdf`; the public repository carries the source only. |
 | `docs/AUDIT_REPAIR_LOG.md`, `results/SUPERSEDED.md` | defects in our own pipeline and the results they invalidated |
 | `docs/c4_preregistration.md` | the pre-registered plan-certificate study whose two rules failed (one unattainable by construction, one at the sample rate used) |
 | `docs/icde_2027/PREDICTIONS.md`, `PREDICTIONS_RESULTS.md` | predictions frozen before the post-hoc mechanism analyses, and how each fared |
@@ -23,13 +23,20 @@ frozen predictions and the pre-registration record those paths.
 ## Checks without any data download
 ```bash
 pip install -r requirements.txt
-PYTHONHASHSEED=0 python -m experiments.scripts.audit_icde_numbers   # every headline number re-derived from results/ and found in docs/vldb_2027/paper.tex
+PYTHONHASHSEED=0 python -m experiments.scripts.audit_icde_numbers   # every headline number read from the result summaries and found in docs/vldb_2027/paper.tex
 pytest tests/
 ```
+What the audit is and is not: it formats each number from the committed summary files in `results/`
+(for some, after re-hashing the summary's inputs) and requires that exact string in the LaTeX source. It
+catches typing errors and stale or superseded sources. It does not re-run an analysis. Most analysis
+scripts regenerate their summaries offline from the per-query files (commands in
+`docs/icde_2027/REPRODUCE.md`); the execution summaries (`analyze_injection`, `learned_vs_native_cout`)
+additionally need the LpBound artifact's true-cardinality file under `external/LpBound`, because they
+compute the true C_out of each executed plan.
 
 ## Which results the paper uses
 - Execution (both execution tables, the replication table, the per-query figure): `results/pg_injection/v3/` — one run per benchmark covering every
-  source and policy; `results/pg_injection/s3/` re-measures 61 STATS-CEB queries in six independent blocks (Limitations). `results/pg_injection/v2/` is superseded (see `results/SUPERSEDED.md`). The older `results/pg_injection/inject_plans*.jsonl` and `injection_summary*.json`
+  source and policy; `results/pg_injection/s3/` re-measures 61 STATS-CEB queries in six independent blocks (Limitations). `results/pg_injection/v2/` is superseded (see `results/SUPERSEDED.md`), except `native_incontext_estimations*.csv`, PostgreSQL's in-context estimates, which every later run injects. The older `results/pg_injection/inject_plans*.jsonl` and `injection_summary*.json`
   are superseded (different load, τ = 2) and kept only for provenance.
 - Learned estimators on STATS-CEB (Table 9): `results/pg_injection/learned/`, a separate run with its own
   native and true-size baselines (`stats_inject_learned.jsonl`, `summary.json`, `judge.json`, `judge_cout.json`).
@@ -63,8 +70,9 @@ None of the following is redistributed, except (a) the held-out JOB-range sub-pl
 artifact's, and the per-query estimates, bounds and true sizes taken from that artifact inside our
 result files, under its MIT licence (`LICENSES/LpBound-MIT.txt`); and (b) row counts derived from the
 learned-estimator estimates that Han et al. publish with the STATS-CEB benchmark, which appear as
-planner row estimates inside the executed plans of `results/pg_injection/learned/stats_inject_learned.jsonl`
-(attributed to that benchmark, commit `670cb8d`). The estimate files themselves are not included:
+planner row estimates inside the executed plans of `results/pg_injection/learned/stats_inject_learned.jsonl`,
+and two of which appear as examples in `results/pg_injection/learned/posalign_out.json`
+(attributed to that benchmark, commit `670cb8d`; we did not ask its authors for permission). The estimate files themselves are not included:
 `experiments.pg_injection.learned_build_estimates` rebuilds them from the benchmark's repository, and
 `results/pg_injection/learned/MANIFEST.json` holds their hashes. Each component is
 referenced by version or commit and keeps its own licence. Our own code is under the MIT licence

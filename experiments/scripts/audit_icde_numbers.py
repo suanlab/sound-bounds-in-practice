@@ -55,6 +55,7 @@ COMM = R / "plan_certificate/plan_certificate_commutation.json"
 RATE = R / "pg_injection/v2/sampling_rate.json"
 JLCERT = R / "plan_certificate/plan_certificate_joint_joblight_pg_r010.json"
 CTX = R / "plan_certificate/certificate_context.json"
+CTX_NOFINAL = R / "plan_certificate/certificate_context_nofinal.json"
 MAXDEG = R / "plan_guard/subjoin_sizes_maxdeg_fixed.json"
 PG25_N = "summary::lpboundxsample|cout::n_queries"
 SB25_N = "summary::safeboundxsample|cout::n_queries"
@@ -1151,6 +1152,31 @@ CHECKS: tuple[Check, ...] = (
         ),
     ),
     Check(
+        "abstract choice matters, no final result",
+        CTX_NOFINAL,
+        "cases",
+        lambda v: (
+            f"and on {v[0]}\\% and {v[1]}\\% once the final result, which all "
+            "plans share, is left out of the cost"
+        ),
+        transform=lambda v: (
+            round(100 * v["stats_r025"]["share_without_final"]),
+            round(100 * v["joblight_r010"]["share_without_final"]),
+        ),
+    ),
+    Check(
+        "intro choice matters, no final result",
+        CTX_NOFINAL,
+        "cases",
+        lambda v: (
+            f"{v[0]}\\% and {v[1]}\\% without the final result, which all plans share"
+        ),
+        transform=lambda v: (
+            round(100 * v["stats_r025"]["share_without_final"]),
+            round(100 * v["joblight_r010"]["share_without_final"]),
+        ),
+    ),
+    Check(
         "abstract heldout",
         HELDOUT,
         "tests",
@@ -1167,18 +1193,11 @@ CHECKS: tuple[Check, ...] = (
         GVN,
         "",
         lambda v: (
-            "guarded plans do not beat PostgreSQL's own "
-            f"(${v['stats']['postgres_upper']['point']:.2f}$--"
-            f"${v['stats']['postgres_bi']['point']:.2f}\\times$ and "
-            f"${v['joblight']['postgres_lower']['point']:.2f}$--"
-            f"${v['joblight']['postgres_bi']['point']:.2f}\\times$)"
-            if all(
-                v["stats"][p]["ci_low"] < 1 for p in ("postgres_upper", "postgres_bi")
-            )
-            and all(
-                v["joblight"][p]["ci_high"] < 1
-                for p in ("postgres_lower", "postgres_bi")
-            )
+            # r9: the abstract no longer quotes the ranges (the body does).
+            "yet only to the speed of PostgreSQL's own plans"
+            if v["stats"]["postgres_upper"]["ci_low"] < 1
+            and v["stats"]["postgres_upper"]["ci_high"] > 1
+            and 0.9 < v["stats"]["postgres_upper"]["point"] < 1.1
             else "MISMATCH"
         ),
         transform=lambda v: v,
@@ -1280,15 +1299,14 @@ CHECKS: tuple[Check, ...] = (
         transform=lambda v: v,
     ),
     Check(
-        "abstract certified plans beat where choice matters",
+        "abstract certified plans as fast, sampling costs more",
         FORCED,
-        "certified_by_choice::matters",
+        "comparisons::native->certified",
         lambda v: (
-            "on STATS-CEB, plans certified with the 10\\% sample beat "
-            "PostgreSQL's\nown where the choice "
-            f"matters (${v['geo_speedup']['point']:.2f}\\times$) until the sample "
-            "is paid for"
-            if v["geo_speedup"]["ci_low"] > 1
+            # r9: the abstract states the overall result, without the post-hoc split.
+            "certified plans run as fast as PostgreSQL's own, but sampling for "
+            "them costs more than it saves"
+            if v["geo_speedup"]["ci_low"] < 1 < v["geo_speedup"]["ci_high"]
             and v["geo_speedup_with_sampling"]["ci_high"] < 1
             else "MISMATCH"
         ),
@@ -1413,9 +1431,10 @@ CHECKS: tuple[Check, ...] = (
         "pairs",
         lambda v: (
             f"guards change little (${v[0]:.2f}$--${v[1]:.2f}\\times$): the bracket "
-            "sees their errors but is too wide; in a synthetic experiment, one within "
-            "$2\\times$ of the truth recovers "
-            f"{round(100 * value(POINTS, POINTS_K2))}\\% of the headroom"
+            "sees their errors but is too wide. "
+            # r9: the synthetic-bracket share stays in the introduction only.
+            if round(100 * value(POINTS, POINTS_K2)) == 71
+            else "MISMATCH"
         ),
         transform=lambda v: (
             min(
@@ -1891,18 +1910,6 @@ CHECKS: tuple[Check, ...] = (
         transform=lambda v: v,
     ),
     Check(
-        "abstract pg16",
-        PG16JO,
-        "pg16",
-        lambda v: (
-            "guards on its own estimates gained "
-            f"${v['both']['point']:.2f}\\times$ of a\n"
-            f"${v['headroom']['point']:.2f}\\times$ headroom, above our prediction, "
-            "in one run per version"
-        ),
-        transform=lambda v: v,
-    ),
-    Check(
         "intro pg16 guards",
         PG16JO,
         "",
@@ -1979,12 +1986,6 @@ CHECKS: tuple[Check, ...] = (
             "\\times$."
         ),
         transform=lambda v: v,
-    ),
-    Check(
-        "abstract jl floor",
-        J2,
-        "pairs::postgres_raw->postgres_lower::geo_speedup::point",
-        lambda v: f"JOB-light\n(${v:.2f}\\times$)",
     ),
     Check(
         "jl duckdb upper",
@@ -2476,7 +2477,7 @@ CHECKS: tuple[Check, ...] = (
         "abstract upper published",
         S2,
         "pairs::postgres_raw->postgres_upper::geo_speedup::point",
-        lambda v: f"LpBound ${v:.2f}\\times$ on STATS-CEB",
+        lambda v: f"the upper guard speeds up plans ${v:.2f}\\times$ on STATS-CEB, yet",
     ),
     # JOB-light
     Check(

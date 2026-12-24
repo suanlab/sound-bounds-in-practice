@@ -10,6 +10,7 @@ sub-plan list are left out), for the pairs native -> X_raw and native -> X_bi.
 
 from __future__ import annotations
 
+import argparse
 import json
 import math
 from pathlib import Path
@@ -31,8 +32,12 @@ def geo(rows: list[dict[str, Any]]) -> float:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--runs", type=Path, default=A1 / "stats_inject_learned.jsonl")
+    parser.add_argument("--output", type=Path, default=A1 / "judge_cout.json")
+    args = parser.parse_args()
     truth = load_estimates("truecardinality", directory=WORKLOAD_PATHS["stats"][0])
-    records = _read_jsonl(A1 / "stats_inject_learned.jsonl")
+    records = _read_jsonl(args.runs)
     out: dict[str, Any] = {}
     for src in ("native", "bayescard", "deepdb", "flat", "neurocard"):
         for g in ("raw", "bi"):
@@ -58,7 +63,7 @@ def main() -> None:
             print(
                 f"native->{src}_{g:3s} cout {e['point']:.3f} [{e['ci_low']:.3f}, {e['ci_high']:.3f}] n={e['n']}"
             )
-    (A1 / "judge_cout.json").write_text(json.dumps(out, indent=2) + "\n")
+    args.output.write_text(json.dumps(out, indent=2) + "\n")
 
 
 if __name__ == "__main__":

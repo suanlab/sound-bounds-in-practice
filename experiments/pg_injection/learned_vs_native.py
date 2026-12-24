@@ -16,6 +16,7 @@ the v3 file name; the statistic (geo-mean of native / policy, query-clustered bo
 
 from __future__ import annotations
 
+import argparse
 import json
 import math
 from pathlib import Path
@@ -70,7 +71,11 @@ def block(records: list[dict[str, Any]], cap: float = 300_000.0) -> dict[str, An
 
 
 def main() -> None:
-    records = _read_jsonl(A1 / "stats_inject_learned.jsonl")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--runs", type=Path, default=A1 / "stats_inject_learned.jsonl")
+    parser.add_argument("--output", type=Path, default=A1 / "judge.json")
+    args = parser.parse_args()
+    records = _read_jsonl(args.runs)
     calm = [r for r in records if r["loadavg_1m_start"] <= 30]
     uncensored = [r for r in records if not any(r["plan_censored"].values())]
     policies = sorted(records[0]["policy_plan"])
@@ -92,7 +97,7 @@ def main() -> None:
         },
         "crashed_queries": [r["query_id"] for r in records if r.get("crashed_plans")],
     }
-    (A1 / "judge.json").write_text(json.dumps(out, indent=2) + "\n")
+    args.output.write_text(json.dumps(out, indent=2) + "\n")
     for label in ("all", "start_load_le_30", "cap_60s", "no_censored_query"):
         b = out[label]
         print(label, "n", b["n"])
