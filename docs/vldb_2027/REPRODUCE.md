@@ -16,6 +16,8 @@ Certificates [Experiment, Analysis & Benchmark]*).
    python -m experiments.scripts.review_checks --output /tmp/review_checks.json   # byte-identical to results/review/
    for f in docs/icde_2027/*.sha256 docs/vldb_2027/*.sha256; do sha256sum -c "$f"; done   # frozen registrations
    (cd results/pg_injection/learned/registered && sha256sum -c --ignore-missing PREREG.sha256)   # learned-estimator registration
+   (cd results/pg_injection/b1/registered && sha256sum -c PREREG.sha256)                          # second-host re-run registration
+   (cd results/pg_injection/b1/runs && sha256sum -c RAW.sha256)                                  # its raw runs
    ```
    The audit reads each number from the result summaries in `results/` and requires it in the LaTeX source; it rejects sources listed in
    `results/SUPERSEDED.md` and does not re-run any measurement.
@@ -59,7 +61,7 @@ Certificates [Experiment, Analysis & Benchmark]*).
    not redistributed), so `sha256sum -c` verifies five files here; after `learned_build_estimates` the six
    rebuilt files have the hashes recorded in `MANIFEST.json`, which equal those in `PREREG.sha256`.
    `analyze_injection` and `learned_vs_native_cout` need `external/LpBound` (true cardinalities).
-5. **Pre-registrations and frozen predictions:** `results/pg_injection/learned/registered/PREREG.md` (learned estimators), `docs/icde_2027/PREREGISTRATION_JOBRANGE*.md`,
+5. **Pre-registrations and frozen predictions:** `results/pg_injection/learned/registered/PREREG.md` (learned estimators), `results/pg_injection/b1/registered/PREREG.md` (second-host re-run; analysed with `experiments.scripts.s3_analysis --dir results/pg_injection/b1/runs --output results/pg_injection/b1/a_summary.json`, `registered/pool_passes.py`, then `analyze_injection` and `learned_vs_native` on `pooled.jsonl`; the `inputs` fields of its summaries name our working paths), `docs/icde_2027/PREREGISTRATION_JOBRANGE*.md`,
    `docs/icde_2027/PREDICTIONS*.md`, `docs/vldb_2027/PREDICTIONS_PG16*.md` and `docs/vldb_2027/PREDICTIONS_S3.md`
    (with `S3_DESIGN.json`), each with its SHA-256 file. The S3 runner checks its hashes before it starts.
 6. **Environment:** CPython 3.10.12, `requirements-lock.txt` (sha256 prefix `9ef8f5ad30c55ded`). PostgreSQL images are

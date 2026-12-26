@@ -1,0 +1,3230 @@
+{
+  "inputs": {
+    "research/breakthrough/jan/b1/out/pass_2.jsonl": "ae469be5bf45d7184618ea1139a658688999e495525698a47d5c00a063632246"
+  },
+  "n_queries": 146,
+  "n_high_load": 0,
+  "truth_injection_failures": [],
+  "pairs": {
+    "native->bayescard_raw": {
+      "n": 146,
+      "plans_differ": 97,
+      "censored_base": 3,
+      "censored_policy": 3,
+      "n_cout_undefined": 3,
+      "geo_speedup": {
+        "point": 1.170079387473518,
+        "ci_low": 1.064581467386407,
+        "ci_high": 1.3163472654330668,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "total_ratio": {
+        "point": 1.0473808679160432,
+        "ci_low": 0.9263252231076191,
+        "ci_high": 1.1910108903258334,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_faster": {
+        "point": 0.3287671232876712,
+        "ci_low": 0.2534246575342466,
+        "ci_high": 0.4041095890410959,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_slower": {
+        "point": 0.11643835616438356,
+        "ci_low": 0.0684931506849315,
+        "ci_high": 0.17123287671232876,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "geo_cout_ratio": {
+        "point": 1.1273004458543097,
+        "ci_low": 1.0255013908164288,
+        "ci_high": 1.306107132440044,
+        "n_rows": 143,
+        "n_clusters": 143,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "matched_lhat": {
+        "n": 128,
+        "geo_speedup": {
+          "point": 1.1344282851278136,
+          "ci_low": 1.021098271649236,
+          "ci_high": 1.2975478010103565,
+          "n_rows": 128,
+          "n_clusters": 128,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      },
+      "without_lhat": {
+        "n": 18,
+        "geo_speedup": {
+          "point": 1.4580635308806125,
+          "ci_low": 1.212896562379271,
+          "ci_high": 1.7941796833294381,
+          "n_rows": 18,
+          "n_clusters": 18,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      }
+    },
+    "bayescard_raw->bayescard_upper": {
+      "n": 146,
+      "plans_differ": 5,
+      "censored_base": 3,
+      "censored_policy": 3,
+      "n_cout_undefined": 0,
+      "geo_speedup": {
+        "point": 1.0026762966502323,
+        "ci_low": 0.9986024292363039,
+        "ci_high": 1.0090924527362564,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "total_ratio": {
+        "point": 1.0000456862000937,
+        "ci_low": 0.9999803960337487,
+        "ci_high": 1.0002111919942138,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_faster": {
+        "point": 0.00684931506849315,
+        "ci_low": 0.0,
+        "ci_high": 0.02054794520547945,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_slower": {
+        "point": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "geo_cout_ratio": {
+        "point": 1.0080630400250485,
+        "ci_low": 1.000157158492394,
+        "ci_high": 1.02032587370528,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "matched_lhat": {
+        "n": 128,
+        "geo_speedup": {
+          "point": 1.0030532248658386,
+          "ci_low": 0.9983804662981769,
+          "ci_high": 1.0104843988511198,
+          "n_rows": 128,
+          "n_clusters": 128,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      },
+      "without_lhat": {
+        "n": 18,
+        "geo_speedup": {
+          "point": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n_rows": 18,
+          "n_clusters": 18,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      }
+    },
+    "bayescard_raw->bayescard_lower": {
+      "n": 146,
+      "plans_differ": 16,
+      "censored_base": 3,
+      "censored_policy": 3,
+      "n_cout_undefined": 0,
+      "geo_speedup": {
+        "point": 1.0813567685895251,
+        "ci_low": 1.036144953448534,
+        "ci_high": 1.136906865346807,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "total_ratio": {
+        "point": 1.0539864672005246,
+        "ci_low": 1.0069878695232986,
+        "ci_high": 1.1890666109995451,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_faster": {
+        "point": 0.0958904109589041,
+        "ci_low": 0.04794520547945205,
+        "ci_high": 0.14383561643835616,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_slower": {
+        "point": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "geo_cout_ratio": {
+        "point": 1.0072537004312376,
+        "ci_low": 0.9976916471091628,
+        "ci_high": 1.0159590860333128,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "matched_lhat": {
+        "n": 128,
+        "geo_speedup": {
+          "point": 1.0933164789525431,
+          "ci_low": 1.0423711695182634,
+          "ci_high": 1.1574967565124399,
+          "n_rows": 128,
+          "n_clusters": 128,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      },
+      "without_lhat": {
+        "n": 18,
+        "geo_speedup": {
+          "point": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n_rows": 18,
+          "n_clusters": 18,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      }
+    },
+    "bayescard_raw->bayescard_bi": {
+      "n": 146,
+      "plans_differ": 21,
+      "censored_base": 3,
+      "censored_policy": 3,
+      "n_cout_undefined": 0,
+      "geo_speedup": {
+        "point": 1.0842950546064458,
+        "ci_low": 1.038500904642958,
+        "ci_high": 1.1400480441847147,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "total_ratio": {
+        "point": 1.0540510374697494,
+        "ci_low": 1.0070494802539156,
+        "ci_high": 1.1892219291278507,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_faster": {
+        "point": 0.10273972602739725,
+        "ci_low": 0.0547945205479452,
+        "ci_high": 0.1506849315068493,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_slower": {
+        "point": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "geo_cout_ratio": {
+        "point": 1.0153777397906767,
+        "ci_low": 1.0021556494850703,
+        "ci_high": 1.03020423435149,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "matched_lhat": {
+        "n": 128,
+        "geo_speedup": {
+          "point": 1.0967056754357973,
+          "ci_low": 1.045540997232205,
+          "ci_high": 1.161345946540211,
+          "n_rows": 128,
+          "n_clusters": 128,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      },
+      "without_lhat": {
+        "n": 18,
+        "geo_speedup": {
+          "point": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n_rows": 18,
+          "n_clusters": 18,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      }
+    },
+    "bayescard_raw->bayescard_bi_hat": {
+      "n": 146,
+      "plans_differ": 44,
+      "censored_base": 3,
+      "censored_policy": 3,
+      "n_cout_undefined": 0,
+      "geo_speedup": {
+        "point": 1.1078895386147816,
+        "ci_low": 1.0575591436473533,
+        "ci_high": 1.1666140269193503,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "total_ratio": {
+        "point": 1.0629405900451279,
+        "ci_low": 1.0111876962566395,
+        "ci_high": 1.2134162953322478,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_faster": {
+        "point": 0.17123287671232876,
+        "ci_low": 0.1095890410958904,
+        "ci_high": 0.2328767123287671,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_slower": {
+        "point": 0.00684931506849315,
+        "ci_low": 0.0,
+        "ci_high": 0.02054794520547945,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "geo_cout_ratio": {
+        "point": 1.0249886210981936,
+        "ci_low": 1.0076196611972328,
+        "ci_high": 1.0452059745927567,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "matched_lhat": {
+        "n": 128,
+        "geo_speedup": {
+          "point": 1.1219493155629978,
+          "ci_low": 1.066131450200993,
+          "ci_high": 1.1917431409623689,
+          "n_rows": 128,
+          "n_clusters": 128,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      },
+      "without_lhat": {
+        "n": 18,
+        "geo_speedup": {
+          "point": 1.0128625079469045,
+          "ci_low": 1.0,
+          "ci_high": 1.0390859841989546,
+          "n_rows": 18,
+          "n_clusters": 18,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      }
+    },
+    "bayescard_raw->truth": {
+      "n": 146,
+      "plans_differ": 57,
+      "censored_base": 3,
+      "censored_policy": 3,
+      "n_cout_undefined": 0,
+      "geo_speedup": {
+        "point": 1.1428005783414334,
+        "ci_low": 1.084098510354965,
+        "ci_high": 1.2141581092580798,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "total_ratio": {
+        "point": 1.0646363111630637,
+        "ci_low": 1.0124556182756979,
+        "ci_high": 1.2166437110905493,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_faster": {
+        "point": 0.2191780821917808,
+        "ci_low": 0.15753424657534246,
+        "ci_high": 0.2876712328767123,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_slower": {
+        "point": 0.0136986301369863,
+        "ci_low": 0.0,
+        "ci_high": 0.03424657534246575,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "geo_cout_ratio": {
+        "point": 1.0629058067446195,
+        "ci_low": 1.0126574519100882,
+        "ci_high": 1.144195159678896,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "matched_lhat": {
+        "n": 128,
+        "geo_speedup": {
+          "point": 1.149647542835207,
+          "ci_low": 1.0852915567310748,
+          "ci_high": 1.2272794467658736,
+          "n_rows": 128,
+          "n_clusters": 128,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      },
+      "without_lhat": {
+        "n": 18,
+        "geo_speedup": {
+          "point": 1.0952729257952336,
+          "ci_low": 1.0068255099317587,
+          "ci_high": 1.2419637951479814,
+          "n_rows": 18,
+          "n_clusters": 18,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      }
+    },
+    "bayescard_raw->lhat_est": {
+      "n": 128,
+      "plans_differ": 50,
+      "censored_base": 1,
+      "censored_policy": 1,
+      "n_cout_undefined": 0,
+      "geo_speedup": {
+        "point": 1.1454132664353605,
+        "ci_low": 1.0799434133441463,
+        "ci_high": 1.2254341659108285,
+        "n_rows": 128,
+        "n_clusters": 128,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "total_ratio": {
+        "point": 1.1240788507546269,
+        "ci_low": 1.019925161742436,
+        "ci_high": 1.5044538667032044,
+        "n_rows": 128,
+        "n_clusters": 128,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_faster": {
+        "point": 0.2109375,
+        "ci_low": 0.140625,
+        "ci_high": 0.28125,
+        "n_rows": 128,
+        "n_clusters": 128,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_slower": {
+        "point": 0.0234375,
+        "ci_low": 0.0,
+        "ci_high": 0.0546875,
+        "n_rows": 128,
+        "n_clusters": 128,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "geo_cout_ratio": {
+        "point": 1.0713206669855664,
+        "ci_low": 1.0159621603975457,
+        "ci_high": 1.1631757151286906,
+        "n_rows": 128,
+        "n_clusters": 128,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "matched_lhat": {
+        "n": 128,
+        "geo_speedup": {
+          "point": 1.1454132664353605,
+          "ci_low": 1.0799434133441463,
+          "ci_high": 1.2254341659108285,
+          "n_rows": 128,
+          "n_clusters": 128,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      },
+      "without_lhat": {
+        "n": 0,
+        "geo_speedup": null
+      }
+    },
+    "bayescard_raw->lpbound_est": {
+      "n": 146,
+      "plans_differ": 89,
+      "censored_base": 3,
+      "censored_policy": 3,
+      "n_cout_undefined": 0,
+      "geo_speedup": {
+        "point": 0.9296088649922912,
+        "ci_low": 0.8685655200920424,
+        "ci_high": 0.9953959012002489,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "total_ratio": {
+        "point": 0.983921572120166,
+        "ci_low": 0.8891912386136138,
+        "ci_high": 1.0849440594160737,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_faster": {
+        "point": 0.1232876712328767,
+        "ci_low": 0.0684931506849315,
+        "ci_high": 0.1780821917808219,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_slower": {
+        "point": 0.3493150684931507,
+        "ci_low": 0.273972602739726,
+        "ci_high": 0.4246575342465753,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "geo_cout_ratio": {
+        "point": 0.9494797515586013,
+        "ci_low": 0.8937095132707695,
+        "ci_high": 1.0075405193032139,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "matched_lhat": {
+        "n": 128,
+        "geo_speedup": {
+          "point": 0.9453310839787088,
+          "ci_low": 0.8817232043002378,
+          "ci_high": 1.0155490721372709,
+          "n_rows": 128,
+          "n_clusters": 128,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      },
+      "without_lhat": {
+        "n": 18,
+        "geo_speedup": {
+          "point": 0.8250973380676492,
+          "ci_low": 0.6802468036181641,
+          "ci_high": 1.0155237981586265,
+          "n_rows": 18,
+          "n_clusters": 18,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      }
+    },
+    "native->deepdb_raw": {
+      "n": 146,
+      "plans_differ": 108,
+      "censored_base": 3,
+      "censored_policy": 3,
+      "n_cout_undefined": 3,
+      "geo_speedup": {
+        "point": 1.0158010144358371,
+        "ci_low": 0.910451461138281,
+        "ci_high": 1.140994613886019,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "total_ratio": {
+        "point": 0.9554386191317694,
+        "ci_low": 0.8110450565935614,
+        "ci_high": 1.1106368565751272,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_faster": {
+        "point": 0.2876712328767123,
+        "ci_low": 0.2191780821917808,
+        "ci_high": 0.363013698630137,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_slower": {
+        "point": 0.2534246575342466,
+        "ci_low": 0.18493150684931506,
+        "ci_high": 0.3219178082191781,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "geo_cout_ratio": {
+        "point": 1.0197397011831408,
+        "ci_low": 0.9199696673826601,
+        "ci_high": 1.1566191728800317,
+        "n_rows": 143,
+        "n_clusters": 143,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "matched_lhat": {
+        "n": 128,
+        "geo_speedup": {
+          "point": 1.0013921621354305,
+          "ci_low": 0.8897524940234468,
+          "ci_high": 1.1371528709244498,
+          "n_rows": 128,
+          "n_clusters": 128,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      },
+      "without_lhat": {
+        "n": 18,
+        "geo_speedup": {
+          "point": 1.1244216689093263,
+          "ci_low": 0.8673466263283142,
+          "ci_high": 1.40337622143623,
+          "n_rows": 18,
+          "n_clusters": 18,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      }
+    },
+    "deepdb_raw->deepdb_upper": {
+      "n": 146,
+      "plans_differ": 24,
+      "censored_base": 3,
+      "censored_policy": 3,
+      "n_cout_undefined": 0,
+      "geo_speedup": {
+        "point": 1.0198453652492934,
+        "ci_low": 1.0027447547158752,
+        "ci_high": 1.0397967834130946,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "total_ratio": {
+        "point": 1.0049473597629435,
+        "ci_low": 0.9998406494453876,
+        "ci_high": 1.0192571602193605,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_faster": {
+        "point": 0.0547945205479452,
+        "ci_low": 0.02054794520547945,
+        "ci_high": 0.0958904109589041,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_slower": {
+        "point": 0.02054794520547945,
+        "ci_low": 0.0,
+        "ci_high": 0.04794520547945205,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "geo_cout_ratio": {
+        "point": 1.026403456465916,
+        "ci_low": 0.9929073397175345,
+        "ci_high": 1.0738288839148094,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "matched_lhat": {
+        "n": 128,
+        "geo_speedup": {
+          "point": 1.014435240720522,
+          "ci_low": 0.9999051939138451,
+          "ci_high": 1.0325185741984635,
+          "n_rows": 128,
+          "n_clusters": 128,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      },
+      "without_lhat": {
+        "n": 18,
+        "geo_speedup": {
+          "point": 1.0591585683702796,
+          "ci_low": 0.9693867762490787,
+          "ci_high": 1.1634368411536802,
+          "n_rows": 18,
+          "n_clusters": 18,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      }
+    },
+    "deepdb_raw->deepdb_lower": {
+      "n": 146,
+      "plans_differ": 16,
+      "censored_base": 3,
+      "censored_policy": 3,
+      "n_cout_undefined": 0,
+      "geo_speedup": {
+        "point": 1.0758865500306274,
+        "ci_low": 1.0208472533549318,
+        "ci_high": 1.1504579945073103,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "total_ratio": {
+        "point": 1.0293908336060704,
+        "ci_low": 0.9987158378948583,
+        "ci_high": 1.1016238984964688,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_faster": {
+        "point": 0.06164383561643835,
+        "ci_low": 0.0273972602739726,
+        "ci_high": 0.10273972602739725,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_slower": {
+        "point": 0.02054794520547945,
+        "ci_low": 0.0,
+        "ci_high": 0.04794520547945205,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "geo_cout_ratio": {
+        "point": 1.0312567848923544,
+        "ci_low": 1.0065848971210463,
+        "ci_high": 1.065047586182079,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "matched_lhat": {
+        "n": 128,
+        "geo_speedup": {
+          "point": 1.0870102500465333,
+          "ci_low": 1.0245420567634964,
+          "ci_high": 1.1714847986115633,
+          "n_rows": 128,
+          "n_clusters": 128,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      },
+      "without_lhat": {
+        "n": 18,
+        "geo_speedup": {
+          "point": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n_rows": 18,
+          "n_clusters": 18,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      }
+    },
+    "deepdb_raw->deepdb_bi": {
+      "n": 146,
+      "plans_differ": 39,
+      "censored_base": 3,
+      "censored_policy": 3,
+      "n_cout_undefined": 0,
+      "geo_speedup": {
+        "point": 1.0970109405002846,
+        "ci_low": 1.0379564981040965,
+        "ci_high": 1.1763280000518141,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "total_ratio": {
+        "point": 1.0346184803684575,
+        "ci_low": 1.0027805024465966,
+        "ci_high": 1.112780356675769,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_faster": {
+        "point": 0.11643835616438356,
+        "ci_low": 0.0684931506849315,
+        "ci_high": 0.17123287671232876,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_slower": {
+        "point": 0.0410958904109589,
+        "ci_low": 0.0136986301369863,
+        "ci_high": 0.07534246575342465,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "geo_cout_ratio": {
+        "point": 1.0584855285174402,
+        "ci_low": 1.0138872555815663,
+        "ci_high": 1.115395318812231,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "matched_lhat": {
+        "n": 128,
+        "geo_speedup": {
+          "point": 1.102441330452155,
+          "ci_low": 1.03677233368373,
+          "ci_high": 1.1897935131548212,
+          "n_rows": 128,
+          "n_clusters": 128,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      },
+      "without_lhat": {
+        "n": 18,
+        "geo_speedup": {
+          "point": 1.0591585683702796,
+          "ci_low": 0.9693867762490787,
+          "ci_high": 1.1634368411536802,
+          "n_rows": 18,
+          "n_clusters": 18,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      }
+    },
+    "deepdb_raw->deepdb_bi_hat": {
+      "n": 146,
+      "plans_differ": 87,
+      "censored_base": 3,
+      "censored_policy": 3,
+      "n_cout_undefined": 0,
+      "geo_speedup": {
+        "point": 1.2018904131682029,
+        "ci_low": 1.121881937157298,
+        "ci_high": 1.3010718496893163,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "total_ratio": {
+        "point": 1.113569432787081,
+        "ci_low": 1.021362454622241,
+        "ci_high": 1.3017715013877618,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_faster": {
+        "point": 0.3356164383561644,
+        "ci_low": 0.2602739726027397,
+        "ci_high": 0.410958904109589,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_slower": {
+        "point": 0.04794520547945205,
+        "ci_low": 0.0136986301369863,
+        "ci_high": 0.08904109589041095,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "geo_cout_ratio": {
+        "point": 1.085000978711162,
+        "ci_low": 1.031504289937942,
+        "ci_high": 1.1498915513543746,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "matched_lhat": {
+        "n": 128,
+        "geo_speedup": {
+          "point": 1.219228045870507,
+          "ci_low": 1.1309687080075916,
+          "ci_high": 1.3308098214355641,
+          "n_rows": 128,
+          "n_clusters": 128,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      },
+      "without_lhat": {
+        "n": 18,
+        "geo_speedup": {
+          "point": 1.0855085286733683,
+          "ci_low": 0.9907969954741844,
+          "ci_high": 1.195688990988155,
+          "n_rows": 18,
+          "n_clusters": 18,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      }
+    },
+    "deepdb_raw->truth": {
+      "n": 146,
+      "plans_differ": 98,
+      "censored_base": 3,
+      "censored_policy": 3,
+      "n_cout_undefined": 0,
+      "geo_speedup": {
+        "point": 1.3163674594800168,
+        "ci_low": 1.2163808501653761,
+        "ci_high": 1.4387757789881868,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "total_ratio": {
+        "point": 1.1670866984780297,
+        "ci_low": 1.0494409867309245,
+        "ci_high": 1.4181355637823447,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_faster": {
+        "point": 0.4383561643835616,
+        "ci_low": 0.3561643835616438,
+        "ci_high": 0.5205479452054794,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_slower": {
+        "point": 0.04794520547945205,
+        "ci_low": 0.0136986301369863,
+        "ci_high": 0.0821917808219178,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "geo_cout_ratio": {
+        "point": 1.1725345628615444,
+        "ci_low": 1.0834143556487617,
+        "ci_high": 1.2886184727172405,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "matched_lhat": {
+        "n": 128,
+        "geo_speedup": {
+          "point": 1.3023795670008116,
+          "ci_low": 1.195722079493224,
+          "ci_high": 1.4320195581382134,
+          "n_rows": 128,
+          "n_clusters": 128,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      },
+      "without_lhat": {
+        "n": 18,
+        "geo_speedup": {
+          "point": 1.4202656829016678,
+          "ci_low": 1.1684515015267913,
+          "ci_high": 1.7966428799113516,
+          "n_rows": 18,
+          "n_clusters": 18,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      }
+    },
+    "deepdb_raw->lhat_est": {
+      "n": 128,
+      "plans_differ": 82,
+      "censored_base": 1,
+      "censored_policy": 1,
+      "n_cout_undefined": 0,
+      "geo_speedup": {
+        "point": 1.2975827620160474,
+        "ci_low": 1.189083304867646,
+        "ci_high": 1.4291987132089388,
+        "n_rows": 128,
+        "n_clusters": 128,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "total_ratio": {
+        "point": 1.3205966754726826,
+        "ci_low": 1.0936918069188895,
+        "ci_high": 1.7061767757047726,
+        "n_rows": 128,
+        "n_clusters": 128,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_faster": {
+        "point": 0.40625,
+        "ci_low": 0.3203125,
+        "ci_high": 0.4921875,
+        "n_rows": 128,
+        "n_clusters": 128,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_slower": {
+        "point": 0.0703125,
+        "ci_low": 0.03125,
+        "ci_high": 0.1171875,
+        "n_rows": 128,
+        "n_clusters": 128,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "geo_cout_ratio": {
+        "point": 1.1492719195779049,
+        "ci_low": 1.0638521364355935,
+        "ci_high": 1.265711886012824,
+        "n_rows": 128,
+        "n_clusters": 128,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "matched_lhat": {
+        "n": 128,
+        "geo_speedup": {
+          "point": 1.2975827620160474,
+          "ci_low": 1.189083304867646,
+          "ci_high": 1.4291987132089388,
+          "n_rows": 128,
+          "n_clusters": 128,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      },
+      "without_lhat": {
+        "n": 0,
+        "geo_speedup": null
+      }
+    },
+    "deepdb_raw->lpbound_est": {
+      "n": 146,
+      "plans_differ": 108,
+      "censored_base": 3,
+      "censored_policy": 3,
+      "n_cout_undefined": 0,
+      "geo_speedup": {
+        "point": 1.0707965003797877,
+        "ci_low": 0.9862500102942355,
+        "ci_high": 1.1718138224754056,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "total_ratio": {
+        "point": 1.078604747110824,
+        "ci_low": 0.9823127216238268,
+        "ci_high": 1.2424481570346861,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_faster": {
+        "point": 0.2808219178082192,
+        "ci_low": 0.2054794520547945,
+        "ci_high": 0.3561643835616438,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_slower": {
+        "point": 0.2876712328767123,
+        "ci_low": 0.21232876712328766,
+        "ci_high": 0.363013698630137,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "geo_cout_ratio": {
+        "point": 1.0474096748510286,
+        "ci_low": 0.9762427153782244,
+        "ci_high": 1.1280211926990515,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "matched_lhat": {
+        "n": 128,
+        "geo_speedup": {
+          "point": 1.070919426999618,
+          "ci_low": 0.9792804042476883,
+          "ci_high": 1.1832447744917804,
+          "n_rows": 128,
+          "n_clusters": 128,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      },
+      "without_lhat": {
+        "n": 18,
+        "geo_speedup": {
+          "point": 1.0699227623655168,
+          "ci_low": 0.9190703631470598,
+          "ci_high": 1.2611534161187536,
+          "n_rows": 18,
+          "n_clusters": 18,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      }
+    },
+    "native->flat_raw": {
+      "n": 146,
+      "plans_differ": 92,
+      "censored_base": 3,
+      "censored_policy": 3,
+      "n_cout_undefined": 3,
+      "geo_speedup": {
+        "point": 1.0857187419357868,
+        "ci_low": 0.9977359024256887,
+        "ci_high": 1.1770713708675828,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "total_ratio": {
+        "point": 1.0779549846997358,
+        "ci_low": 1.0060584088886473,
+        "ci_high": 1.217764704582572,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_faster": {
+        "point": 0.3013698630136986,
+        "ci_low": 0.22602739726027396,
+        "ci_high": 0.3767123287671233,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_slower": {
+        "point": 0.10273972602739725,
+        "ci_low": 0.0547945205479452,
+        "ci_high": 0.15753424657534246,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "geo_cout_ratio": {
+        "point": 1.0138565122234833,
+        "ci_low": 0.9142384131242729,
+        "ci_high": 1.1138043486468534,
+        "n_rows": 143,
+        "n_clusters": 143,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "matched_lhat": {
+        "n": 128,
+        "geo_speedup": {
+          "point": 1.102706898258484,
+          "ci_low": 1.0166214963590419,
+          "ci_high": 1.1972322005527598,
+          "n_rows": 128,
+          "n_clusters": 128,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      },
+      "without_lhat": {
+        "n": 18,
+        "geo_speedup": {
+          "point": 0.972229608797742,
+          "ci_low": 0.6767093115296997,
+          "ci_high": 1.2659166054225155,
+          "n_rows": 18,
+          "n_clusters": 18,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      }
+    },
+    "flat_raw->flat_upper": {
+      "n": 146,
+      "plans_differ": 16,
+      "censored_base": 3,
+      "censored_policy": 3,
+      "n_cout_undefined": 0,
+      "geo_speedup": {
+        "point": 1.029017483613979,
+        "ci_low": 0.9933349722879077,
+        "ci_high": 1.0830494313733046,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "total_ratio": {
+        "point": 1.0032123307870546,
+        "ci_low": 0.9975506525638717,
+        "ci_high": 1.0161654833620626,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_faster": {
+        "point": 0.0410958904109589,
+        "ci_low": 0.0136986301369863,
+        "ci_high": 0.07534246575342465,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_slower": {
+        "point": 0.0410958904109589,
+        "ci_low": 0.0136986301369863,
+        "ci_high": 0.07534246575342465,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "geo_cout_ratio": {
+        "point": 1.0475306702160585,
+        "ci_low": 0.9933421742348649,
+        "ci_high": 1.1398064504868626,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "matched_lhat": {
+        "n": 128,
+        "geo_speedup": {
+          "point": 1.0200957601484593,
+          "ci_low": 0.9905180530070424,
+          "ci_high": 1.0729746841859802,
+          "n_rows": 128,
+          "n_clusters": 128,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      },
+      "without_lhat": {
+        "n": 18,
+        "geo_speedup": {
+          "point": 1.094751713730041,
+          "ci_low": 0.9518755260552115,
+          "ci_high": 1.3626662309891548,
+          "n_rows": 18,
+          "n_clusters": 18,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      }
+    },
+    "flat_raw->flat_lower": {
+      "n": 146,
+      "plans_differ": 9,
+      "censored_base": 3,
+      "censored_policy": 3,
+      "n_cout_undefined": 0,
+      "geo_speedup": {
+        "point": 1.0537094409578105,
+        "ci_low": 1.0077289972795533,
+        "ci_high": 1.1118846942703524,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "total_ratio": {
+        "point": 1.0018326453027981,
+        "ci_low": 0.9729140169204731,
+        "ci_high": 1.0289237196656902,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_faster": {
+        "point": 0.04794520547945205,
+        "ci_low": 0.02054794520547945,
+        "ci_high": 0.0821917808219178,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_slower": {
+        "point": 0.00684931506849315,
+        "ci_low": 0.0,
+        "ci_high": 0.02054794520547945,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "geo_cout_ratio": {
+        "point": 1.0266887763624533,
+        "ci_low": 1.0042475718410768,
+        "ci_high": 1.0595250601445896,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "matched_lhat": {
+        "n": 128,
+        "geo_speedup": {
+          "point": 1.053460579917445,
+          "ci_low": 1.0026367002610297,
+          "ci_high": 1.117105036837081,
+          "n_rows": 128,
+          "n_clusters": 128,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      },
+      "without_lhat": {
+        "n": 18,
+        "geo_speedup": {
+          "point": 1.0554808157268218,
+          "ci_low": 1.0,
+          "ci_high": 1.1758475865808047,
+          "n_rows": 18,
+          "n_clusters": 18,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      }
+    },
+    "flat_raw->flat_bi": {
+      "n": 146,
+      "plans_differ": 24,
+      "censored_base": 3,
+      "censored_policy": 3,
+      "n_cout_undefined": 0,
+      "geo_speedup": {
+        "point": 1.0701570393782767,
+        "ci_low": 1.0133614280804542,
+        "ci_high": 1.1437681483834876,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "total_ratio": {
+        "point": 1.0047227331763025,
+        "ci_low": 0.9757026907868103,
+        "ci_high": 1.0364619726943345,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_faster": {
+        "point": 0.0821917808219178,
+        "ci_low": 0.0410958904109589,
+        "ci_high": 0.13013698630136986,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_slower": {
+        "point": 0.04794520547945205,
+        "ci_low": 0.02037671232876728,
+        "ci_high": 0.0821917808219178,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "geo_cout_ratio": {
+        "point": 1.0754879820062657,
+        "ci_low": 1.0102641564073285,
+        "ci_high": 1.174861282358202,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "matched_lhat": {
+        "n": 128,
+        "geo_speedup": {
+          "point": 1.0586736490866875,
+          "ci_low": 1.0014107636538117,
+          "ci_high": 1.1335473676030412,
+          "n_rows": 128,
+          "n_clusters": 128,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      },
+      "without_lhat": {
+        "n": 18,
+        "geo_speedup": {
+          "point": 1.1554894318261197,
+          "ci_low": 0.9720541728092789,
+          "ci_high": 1.480761627482381,
+          "n_rows": 18,
+          "n_clusters": 18,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      }
+    },
+    "flat_raw->flat_bi_hat": {
+      "n": 146,
+      "plans_differ": 61,
+      "censored_base": 3,
+      "censored_policy": 3,
+      "n_cout_undefined": 0,
+      "geo_speedup": {
+        "point": 1.1288977906218403,
+        "ci_low": 1.0563212950224148,
+        "ci_high": 1.2180018451292207,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "total_ratio": {
+        "point": 0.9955227901004936,
+        "ci_low": 0.9214733556237491,
+        "ci_high": 1.0569472632987598,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_faster": {
+        "point": 0.1506849315068493,
+        "ci_low": 0.0958904109589041,
+        "ci_high": 0.21232876712328766,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_slower": {
+        "point": 0.0684931506849315,
+        "ci_low": 0.03424657534246575,
+        "ci_high": 0.1095890410958904,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "geo_cout_ratio": {
+        "point": 1.1069402495241616,
+        "ci_low": 1.0333969183548941,
+        "ci_high": 1.2129858800321487,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "matched_lhat": {
+        "n": 128,
+        "geo_speedup": {
+          "point": 1.0948441104163498,
+          "ci_low": 1.0284246469787237,
+          "ci_high": 1.1812603073336565,
+          "n_rows": 128,
+          "n_clusters": 128,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      },
+      "without_lhat": {
+        "n": 18,
+        "geo_speedup": {
+          "point": 1.403618283481835,
+          "ci_low": 1.0941345135516243,
+          "ci_high": 1.8841357952314808,
+          "n_rows": 18,
+          "n_clusters": 18,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      }
+    },
+    "flat_raw->truth": {
+      "n": 146,
+      "plans_differ": 77,
+      "censored_base": 3,
+      "censored_policy": 3,
+      "n_cout_undefined": 0,
+      "geo_speedup": {
+        "point": 1.2315964983030674,
+        "ci_low": 1.136492009893999,
+        "ci_high": 1.3510852495554861,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "total_ratio": {
+        "point": 1.0344399528998047,
+        "ci_low": 1.0140855530532735,
+        "ci_high": 1.0959447215362672,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_faster": {
+        "point": 0.2876712328767123,
+        "ci_low": 0.2191780821917808,
+        "ci_high": 0.363013698630137,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_slower": {
+        "point": 0.0273972602739726,
+        "ci_low": 0.00684931506849315,
+        "ci_high": 0.0547945205479452,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "geo_cout_ratio": {
+        "point": 1.1876737520545364,
+        "ci_low": 1.0766087341405268,
+        "ci_high": 1.3414298840963208,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "matched_lhat": {
+        "n": 128,
+        "geo_speedup": {
+          "point": 1.1827192634594677,
+          "ci_low": 1.0962613939267383,
+          "ci_high": 1.2991748580380968,
+          "n_rows": 128,
+          "n_clusters": 128,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      },
+      "without_lhat": {
+        "n": 18,
+        "geo_speedup": {
+          "point": 1.6425929585067438,
+          "ci_low": 1.2322791359708665,
+          "ci_high": 2.314701536653452,
+          "n_rows": 18,
+          "n_clusters": 18,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      }
+    },
+    "flat_raw->lhat_est": {
+      "n": 128,
+      "plans_differ": 64,
+      "censored_base": 1,
+      "censored_policy": 1,
+      "n_cout_undefined": 0,
+      "geo_speedup": {
+        "point": 1.178363180331103,
+        "ci_low": 1.0897813205709468,
+        "ci_high": 1.2968522325769112,
+        "n_rows": 128,
+        "n_clusters": 128,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "total_ratio": {
+        "point": 1.0458789152534922,
+        "ci_low": 1.0146286016416703,
+        "ci_high": 1.1614735355935548,
+        "n_rows": 128,
+        "n_clusters": 128,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_faster": {
+        "point": 0.2578125,
+        "ci_low": 0.1875,
+        "ci_high": 0.3359375,
+        "n_rows": 128,
+        "n_clusters": 128,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_slower": {
+        "point": 0.0546875,
+        "ci_low": 0.015625,
+        "ci_high": 0.09375,
+        "n_rows": 128,
+        "n_clusters": 128,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "geo_cout_ratio": {
+        "point": 1.1429843781375242,
+        "ci_low": 1.0453183549541758,
+        "ci_high": 1.2882515828065637,
+        "n_rows": 128,
+        "n_clusters": 128,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "matched_lhat": {
+        "n": 128,
+        "geo_speedup": {
+          "point": 1.178363180331103,
+          "ci_low": 1.0897813205709468,
+          "ci_high": 1.2968522325769112,
+          "n_rows": 128,
+          "n_clusters": 128,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      },
+      "without_lhat": {
+        "n": 0,
+        "geo_speedup": null
+      }
+    },
+    "flat_raw->lpbound_est": {
+      "n": 146,
+      "plans_differ": 89,
+      "censored_base": 3,
+      "censored_policy": 3,
+      "n_cout_undefined": 0,
+      "geo_speedup": {
+        "point": 1.001839730058251,
+        "ci_low": 0.9264039301837245,
+        "ci_high": 1.0915575999855727,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "total_ratio": {
+        "point": 0.9560145319570965,
+        "ci_low": 0.8678540212155937,
+        "ci_high": 1.0057080999625798,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_faster": {
+        "point": 0.17123287671232876,
+        "ci_low": 0.11643835616438356,
+        "ci_high": 0.2328767123287671,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_slower": {
+        "point": 0.3356164383561644,
+        "ci_low": 0.2602739726027397,
+        "ci_high": 0.410958904109589,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "geo_cout_ratio": {
+        "point": 1.0609333130723546,
+        "ci_low": 0.9791023193918114,
+        "ci_high": 1.1702950986374796,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "matched_lhat": {
+        "n": 128,
+        "geo_speedup": {
+          "point": 0.9725252668407643,
+          "ci_low": 0.8987986712499455,
+          "ci_high": 1.0623684490868355,
+          "n_rows": 128,
+          "n_clusters": 128,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      },
+      "without_lhat": {
+        "n": 18,
+        "geo_speedup": {
+          "point": 1.2374076320827074,
+          "ci_low": 0.9550293308366639,
+          "ci_high": 1.6612167945349243,
+          "n_rows": 18,
+          "n_clusters": 18,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      }
+    },
+    "native->native_raw": {
+      "n": 146,
+      "plans_differ": 3,
+      "censored_base": 3,
+      "censored_policy": 3,
+      "n_cout_undefined": 3,
+      "geo_speedup": {
+        "point": 1.000725828777332,
+        "ci_low": 0.9803341826524473,
+        "ci_high": 1.0222083738398782,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "total_ratio": {
+        "point": 0.9995487473143466,
+        "ci_low": 0.9931311928755329,
+        "ci_high": 1.0046564157332176,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_faster": {
+        "point": 0.00684931506849315,
+        "ci_low": 0.0,
+        "ci_high": 0.02054794520547945,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_slower": {
+        "point": 0.00684931506849315,
+        "ci_low": 0.0,
+        "ci_high": 0.02054794520547945,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "geo_cout_ratio": {
+        "point": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n_rows": 143,
+        "n_clusters": 143,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "matched_lhat": {
+        "n": 128,
+        "geo_speedup": {
+          "point": 1.000083383067574,
+          "ci_low": 1.0,
+          "ci_high": 1.0002501700615094,
+          "n_rows": 128,
+          "n_clusters": 128,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      },
+      "without_lhat": {
+        "n": 18,
+        "geo_speedup": {
+          "point": 1.0053062493140252,
+          "ci_low": 0.850701576367015,
+          "ci_high": 1.194312311645869,
+          "n_rows": 18,
+          "n_clusters": 18,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      }
+    },
+    "native_raw->native_upper": {
+      "n": 146,
+      "plans_differ": 23,
+      "censored_base": 3,
+      "censored_policy": 3,
+      "n_cout_undefined": 0,
+      "geo_speedup": {
+        "point": 1.0168238504913218,
+        "ci_low": 0.9945208234638782,
+        "ci_high": 1.0392536277371913,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "total_ratio": {
+        "point": 1.0083607165159922,
+        "ci_low": 0.9984000654694356,
+        "ci_high": 1.0306190631742933,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_faster": {
+        "point": 0.0684931506849315,
+        "ci_low": 0.03424657534246575,
+        "ci_high": 0.1095890410958904,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_slower": {
+        "point": 0.02054794520547945,
+        "ci_low": 0.0,
+        "ci_high": 0.04794520547945205,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "geo_cout_ratio": {
+        "point": 0.9964219906049563,
+        "ci_low": 0.9726295982902455,
+        "ci_high": 1.020500290906321,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "matched_lhat": {
+        "n": 128,
+        "geo_speedup": {
+          "point": 1.012137794401934,
+          "ci_low": 1.0007003120875173,
+          "ci_high": 1.0267988646057393,
+          "n_rows": 128,
+          "n_clusters": 128,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      },
+      "without_lhat": {
+        "n": 18,
+        "geo_speedup": {
+          "point": 1.0507785477774276,
+          "ci_low": 0.8980314007195495,
+          "ci_high": 1.2041414133534436,
+          "n_rows": 18,
+          "n_clusters": 18,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      }
+    },
+    "native_raw->native_lower": {
+      "n": 146,
+      "plans_differ": 16,
+      "censored_base": 3,
+      "censored_policy": 3,
+      "n_cout_undefined": 0,
+      "geo_speedup": {
+        "point": 1.0513199461494014,
+        "ci_low": 1.001309920756231,
+        "ci_high": 1.134797635569048,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "total_ratio": {
+        "point": 0.9872960076518614,
+        "ci_low": 0.9357137875678104,
+        "ci_high": 1.024252305929962,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_faster": {
+        "point": 0.04794520547945205,
+        "ci_low": 0.0136986301369863,
+        "ci_high": 0.0821917808219178,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_slower": {
+        "point": 0.02054794520547945,
+        "ci_low": 0.0,
+        "ci_high": 0.04794520547945205,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "geo_cout_ratio": {
+        "point": 1.0471862133643193,
+        "ci_low": 1.0027263365992651,
+        "ci_high": 1.1325194792273219,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "matched_lhat": {
+        "n": 128,
+        "geo_speedup": {
+          "point": 1.050378339783421,
+          "ci_low": 0.9964070408651421,
+          "ci_high": 1.1472356585668237,
+          "n_rows": 128,
+          "n_clusters": 128,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      },
+      "without_lhat": {
+        "n": 18,
+        "geo_speedup": {
+          "point": 1.0580402015225268,
+          "ci_low": 1.0,
+          "ci_high": 1.1844221175409497,
+          "n_rows": 18,
+          "n_clusters": 18,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      }
+    },
+    "native_raw->native_bi": {
+      "n": 146,
+      "plans_differ": 39,
+      "censored_base": 3,
+      "censored_policy": 3,
+      "n_cout_undefined": 0,
+      "geo_speedup": {
+        "point": 1.0690071957419636,
+        "ci_low": 1.01169414778276,
+        "ci_high": 1.1570198400785623,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "total_ratio": {
+        "point": 0.9954447790409847,
+        "ci_low": 0.9447128819249382,
+        "ci_high": 1.0399886422376605,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_faster": {
+        "point": 0.11643835616438356,
+        "ci_low": 0.0684931506849315,
+        "ci_high": 0.17123287671232876,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_slower": {
+        "point": 0.0410958904109589,
+        "ci_low": 0.0136986301369863,
+        "ci_high": 0.07534246575342465,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "geo_cout_ratio": {
+        "point": 1.0434393712545416,
+        "ci_low": 0.9876699352747771,
+        "ci_high": 1.1371848520714083,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "matched_lhat": {
+        "n": 128,
+        "geo_speedup": {
+          "point": 1.063127616115957,
+          "ci_low": 1.0061369655503087,
+          "ci_high": 1.1624201137816863,
+          "n_rows": 128,
+          "n_clusters": 128,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      },
+      "without_lhat": {
+        "n": 18,
+        "geo_speedup": {
+          "point": 1.1117659464459777,
+          "ci_low": 0.9295941978651108,
+          "ci_high": 1.324589590759296,
+          "n_rows": 18,
+          "n_clusters": 18,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      }
+    },
+    "native_raw->native_bi_hat": {
+      "n": 146,
+      "plans_differ": 81,
+      "censored_base": 3,
+      "censored_policy": 3,
+      "n_cout_undefined": 0,
+      "geo_speedup": {
+        "point": 1.181892275042159,
+        "ci_low": 1.103744377087788,
+        "ci_high": 1.288213548989035,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "total_ratio": {
+        "point": 1.0509463678374824,
+        "ci_low": 1.020714581994296,
+        "ci_high": 1.1268017051989219,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_faster": {
+        "point": 0.3013698630136986,
+        "ci_low": 0.22602739726027396,
+        "ci_high": 0.3767123287671233,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_slower": {
+        "point": 0.0410958904109589,
+        "ci_low": 0.0136986301369863,
+        "ci_high": 0.07534246575342465,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "geo_cout_ratio": {
+        "point": 1.0792516708472408,
+        "ci_low": 1.012576982437765,
+        "ci_high": 1.1835942738633487,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "matched_lhat": {
+        "n": 128,
+        "geo_speedup": {
+          "point": 1.1873439529472443,
+          "ci_low": 1.1039460355931405,
+          "ci_high": 1.308052136746077,
+          "n_rows": 128,
+          "n_clusters": 128,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      },
+      "without_lhat": {
+        "n": 18,
+        "geo_speedup": {
+          "point": 1.143839966350487,
+          "ci_low": 0.9544242067822464,
+          "ci_high": 1.3600622396204303,
+          "n_rows": 18,
+          "n_clusters": 18,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      }
+    },
+    "native_raw->truth": {
+      "n": 146,
+      "plans_differ": 94,
+      "censored_base": 3,
+      "censored_policy": 3,
+      "n_cout_undefined": 0,
+      "geo_speedup": {
+        "point": 1.3361975500760808,
+        "ci_low": 1.2204424988387095,
+        "ci_high": 1.499286304710666,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "total_ratio": {
+        "point": 1.1155831134769305,
+        "ci_low": 1.0384553388358275,
+        "ci_high": 1.293736219625949,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_faster": {
+        "point": 0.4246575342465753,
+        "ci_low": 0.3424657534246575,
+        "ci_high": 0.5068493150684932,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_slower": {
+        "point": 0.00684931506849315,
+        "ci_low": 0.0,
+        "ci_high": 0.02054794520547945,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "geo_cout_ratio": {
+        "point": 1.2002505962851515,
+        "ci_low": 1.0778066816116532,
+        "ci_high": 1.3962688642890932,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "matched_lhat": {
+        "n": 128,
+        "geo_speedup": {
+          "point": 1.3040839519996568,
+          "ci_low": 1.182448986577541,
+          "ci_high": 1.488362478617328,
+          "n_rows": 128,
+          "n_clusters": 128,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      },
+      "without_lhat": {
+        "n": 18,
+        "geo_speedup": {
+          "point": 1.5885482762617273,
+          "ci_low": 1.2666264146029758,
+          "ci_high": 2.0490345733548985,
+          "n_rows": 18,
+          "n_clusters": 18,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      }
+    },
+    "native_raw->lhat_est": {
+      "n": 128,
+      "plans_differ": 80,
+      "censored_base": 1,
+      "censored_policy": 1,
+      "n_cout_undefined": 0,
+      "geo_speedup": {
+        "point": 1.2992808695803677,
+        "ci_low": 1.174989402314067,
+        "ci_high": 1.4841293417357582,
+        "n_rows": 128,
+        "n_clusters": 128,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "total_ratio": {
+        "point": 1.0968087958647939,
+        "ci_low": 1.0383782737943994,
+        "ci_high": 1.2527035750018245,
+        "n_rows": 128,
+        "n_clusters": 128,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_faster": {
+        "point": 0.3828125,
+        "ci_low": 0.296875,
+        "ci_high": 0.46875,
+        "n_rows": 128,
+        "n_clusters": 128,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_slower": {
+        "point": 0.0390625,
+        "ci_low": 0.0078125,
+        "ci_high": 0.078125,
+        "n_rows": 128,
+        "n_clusters": 128,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "geo_cout_ratio": {
+        "point": 1.2107058890527511,
+        "ci_low": 1.0654821873426041,
+        "ci_high": 1.448708283829554,
+        "n_rows": 128,
+        "n_clusters": 128,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "matched_lhat": {
+        "n": 128,
+        "geo_speedup": {
+          "point": 1.2992808695803677,
+          "ci_low": 1.174989402314067,
+          "ci_high": 1.4841293417357582,
+          "n_rows": 128,
+          "n_clusters": 128,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      },
+      "without_lhat": {
+        "n": 0,
+        "geo_speedup": null
+      }
+    },
+    "native_raw->lpbound_est": {
+      "n": 146,
+      "plans_differ": 99,
+      "censored_base": 3,
+      "censored_policy": 3,
+      "n_cout_undefined": 0,
+      "geo_speedup": {
+        "point": 1.0869272482644758,
+        "ci_low": 0.9975721853092596,
+        "ci_high": 1.2016578476246533,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "total_ratio": {
+        "point": 1.0310058743382566,
+        "ci_low": 0.9227018600315007,
+        "ci_high": 1.1670266384285704,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_faster": {
+        "point": 0.2328767123287671,
+        "ci_low": 0.1643835616438356,
+        "ci_high": 0.3013698630136986,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_slower": {
+        "point": 0.2465753424657534,
+        "ci_low": 0.1780821917808219,
+        "ci_high": 0.3150684931506849,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "geo_cout_ratio": {
+        "point": 1.0721680423020772,
+        "ci_low": 0.9785242757461392,
+        "ci_high": 1.2074261320297077,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "matched_lhat": {
+        "n": 128,
+        "geo_speedup": {
+          "point": 1.0723209070693287,
+          "ci_low": 0.9827337553993367,
+          "ci_high": 1.195483842882843,
+          "n_rows": 128,
+          "n_clusters": 128,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      },
+      "without_lhat": {
+        "n": 18,
+        "geo_speedup": {
+          "point": 1.1966943793336737,
+          "ci_low": 0.9167949310365727,
+          "ci_high": 1.5716281876051332,
+          "n_rows": 18,
+          "n_clusters": 18,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      }
+    },
+    "native->neurocard_raw": {
+      "n": 146,
+      "plans_differ": 137,
+      "censored_base": 3,
+      "censored_policy": 4,
+      "n_cout_undefined": 3,
+      "geo_speedup": {
+        "point": 0.7810291890876615,
+        "ci_low": 0.6712499835330343,
+        "ci_high": 0.9015282385154153,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "total_ratio": {
+        "point": 0.7954814178638023,
+        "ci_low": 0.5220491515989794,
+        "ci_high": 0.9709850850923696,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_faster": {
+        "point": 0.17123287671232876,
+        "ci_low": 0.11643835616438356,
+        "ci_high": 0.2328767123287671,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_slower": {
+        "point": 0.5547945205479452,
+        "ci_low": 0.4726027397260274,
+        "ci_high": 0.6301369863013698,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "geo_cout_ratio": {
+        "point": 0.7793807086524158,
+        "ci_low": 0.6206630129634982,
+        "ci_high": 0.9465056164288905,
+        "n_rows": 143,
+        "n_clusters": 143,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "matched_lhat": {
+        "n": 128,
+        "geo_speedup": {
+          "point": 0.761330794378987,
+          "ci_low": 0.6429653631395661,
+          "ci_high": 0.889473678820645,
+          "n_rows": 128,
+          "n_clusters": 128,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      },
+      "without_lhat": {
+        "n": 18,
+        "geo_speedup": {
+          "point": 0.936606129096495,
+          "ci_low": 0.6001057368795012,
+          "ci_high": 1.3375838728984861,
+          "n_rows": 18,
+          "n_clusters": 18,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      }
+    },
+    "neurocard_raw->neurocard_upper": {
+      "n": 146,
+      "plans_differ": 138,
+      "censored_base": 4,
+      "censored_policy": 3,
+      "n_cout_undefined": 0,
+      "geo_speedup": {
+        "point": 1.3917382720467995,
+        "ci_low": 1.2356019743544453,
+        "ci_high": 1.607742233288059,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "total_ratio": {
+        "point": 1.2343548315870245,
+        "ci_low": 1.0095952436947038,
+        "ci_high": 1.8771788248514136,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_faster": {
+        "point": 0.6027397260273972,
+        "ci_low": 0.5205479452054794,
+        "ci_high": 0.678082191780822,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_slower": {
+        "point": 0.1232876712328767,
+        "ci_low": 0.07534246575342465,
+        "ci_high": 0.1780821917808219,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "geo_cout_ratio": {
+        "point": 1.3587793774389076,
+        "ci_low": 1.1312844157914552,
+        "ci_high": 1.6935942298999989,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "matched_lhat": {
+        "n": 128,
+        "geo_speedup": {
+          "point": 1.412143524004061,
+          "ci_low": 1.2432706268482254,
+          "ci_high": 1.6600306723898361,
+          "n_rows": 128,
+          "n_clusters": 128,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      },
+      "without_lhat": {
+        "n": 18,
+        "geo_speedup": {
+          "point": 1.2548919342122644,
+          "ci_low": 0.9567975939576202,
+          "ci_high": 1.9134808930129634,
+          "n_rows": 18,
+          "n_clusters": 18,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      }
+    },
+    "neurocard_raw->neurocard_lower": {
+      "n": 146,
+      "plans_differ": 0,
+      "censored_base": 4,
+      "censored_policy": 4,
+      "n_cout_undefined": 0,
+      "geo_speedup": {
+        "point": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "total_ratio": {
+        "point": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_faster": {
+        "point": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_slower": {
+        "point": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "geo_cout_ratio": {
+        "point": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "matched_lhat": {
+        "n": 128,
+        "geo_speedup": {
+          "point": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n_rows": 128,
+          "n_clusters": 128,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      },
+      "without_lhat": {
+        "n": 18,
+        "geo_speedup": {
+          "point": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n_rows": 18,
+          "n_clusters": 18,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      }
+    },
+    "neurocard_raw->neurocard_bi": {
+      "n": 146,
+      "plans_differ": 138,
+      "censored_base": 4,
+      "censored_policy": 3,
+      "n_cout_undefined": 0,
+      "geo_speedup": {
+        "point": 1.3917382720467995,
+        "ci_low": 1.2356019743544453,
+        "ci_high": 1.607742233288059,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "total_ratio": {
+        "point": 1.2343548315870245,
+        "ci_low": 1.0095952436947038,
+        "ci_high": 1.8771788248514136,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_faster": {
+        "point": 0.6027397260273972,
+        "ci_low": 0.5205479452054794,
+        "ci_high": 0.678082191780822,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_slower": {
+        "point": 0.1232876712328767,
+        "ci_low": 0.07534246575342465,
+        "ci_high": 0.1780821917808219,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "geo_cout_ratio": {
+        "point": 1.3587793774389076,
+        "ci_low": 1.1312844157914552,
+        "ci_high": 1.6935942298999989,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "matched_lhat": {
+        "n": 128,
+        "geo_speedup": {
+          "point": 1.412143524004061,
+          "ci_low": 1.2432706268482254,
+          "ci_high": 1.6600306723898361,
+          "n_rows": 128,
+          "n_clusters": 128,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      },
+      "without_lhat": {
+        "n": 18,
+        "geo_speedup": {
+          "point": 1.2548919342122644,
+          "ci_low": 0.9567975939576202,
+          "ci_high": 1.9134808930129634,
+          "n_rows": 18,
+          "n_clusters": 18,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      }
+    },
+    "neurocard_raw->neurocard_bi_hat": {
+      "n": 146,
+      "plans_differ": 138,
+      "censored_base": 4,
+      "censored_policy": 3,
+      "n_cout_undefined": 0,
+      "geo_speedup": {
+        "point": 1.3917382720467995,
+        "ci_low": 1.2356019743544453,
+        "ci_high": 1.607742233288059,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "total_ratio": {
+        "point": 1.2343548315870245,
+        "ci_low": 1.0095952436947038,
+        "ci_high": 1.8771788248514136,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_faster": {
+        "point": 0.6027397260273972,
+        "ci_low": 0.5205479452054794,
+        "ci_high": 0.678082191780822,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_slower": {
+        "point": 0.1232876712328767,
+        "ci_low": 0.07534246575342465,
+        "ci_high": 0.1780821917808219,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "geo_cout_ratio": {
+        "point": 1.3587793774389076,
+        "ci_low": 1.1312844157914552,
+        "ci_high": 1.6935942298999989,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "matched_lhat": {
+        "n": 128,
+        "geo_speedup": {
+          "point": 1.412143524004061,
+          "ci_low": 1.2432706268482254,
+          "ci_high": 1.6600306723898361,
+          "n_rows": 128,
+          "n_clusters": 128,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      },
+      "without_lhat": {
+        "n": 18,
+        "geo_speedup": {
+          "point": 1.2548919342122644,
+          "ci_low": 0.9567975939576202,
+          "ci_high": 1.9134808930129634,
+          "n_rows": 18,
+          "n_clusters": 18,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      }
+    },
+    "neurocard_raw->truth": {
+      "n": 146,
+      "plans_differ": 138,
+      "censored_base": 4,
+      "censored_policy": 3,
+      "n_cout_undefined": 0,
+      "geo_speedup": {
+        "point": 1.712058165549617,
+        "ci_low": 1.5048975529441846,
+        "ci_high": 2.0027867297758095,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "total_ratio": {
+        "point": 1.401767129388586,
+        "ci_low": 1.1105079561396092,
+        "ci_high": 2.255157185676534,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_faster": {
+        "point": 0.7808219178082192,
+        "ci_low": 0.7123287671232876,
+        "ci_high": 0.8424657534246576,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_slower": {
+        "point": 0.06164383561643835,
+        "ci_low": 0.0273972602739726,
+        "ci_high": 0.10273972602739725,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "geo_cout_ratio": {
+        "point": 1.5259802686888986,
+        "ci_low": 1.2659358983039064,
+        "ci_high": 1.9234737967431412,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "matched_lhat": {
+        "n": 128,
+        "geo_speedup": {
+          "point": 1.7130433973628647,
+          "ci_low": 1.4885914488157652,
+          "ci_high": 2.043151773197488,
+          "n_rows": 128,
+          "n_clusters": 128,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      },
+      "without_lhat": {
+        "n": 18,
+        "geo_speedup": {
+          "point": 1.7050683951892083,
+          "ci_low": 1.2378753277235905,
+          "ci_high": 2.680982680879251,
+          "n_rows": 18,
+          "n_clusters": 18,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      }
+    },
+    "neurocard_raw->lhat_est": {
+      "n": 128,
+      "plans_differ": 120,
+      "censored_base": 2,
+      "censored_policy": 1,
+      "n_cout_undefined": 0,
+      "geo_speedup": {
+        "point": 1.7067340730185718,
+        "ci_low": 1.4802302833848031,
+        "ci_high": 2.0450663315106654,
+        "n_rows": 128,
+        "n_clusters": 128,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "total_ratio": {
+        "point": 1.6807878929936915,
+        "ci_low": 1.1502081645211195,
+        "ci_high": 3.9170984008948055,
+        "n_rows": 128,
+        "n_clusters": 128,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_faster": {
+        "point": 0.7734375,
+        "ci_low": 0.6953125,
+        "ci_high": 0.84375,
+        "n_rows": 128,
+        "n_clusters": 128,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_slower": {
+        "point": 0.0625,
+        "ci_low": 0.0234375,
+        "ci_high": 0.109375,
+        "n_rows": 128,
+        "n_clusters": 128,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "geo_cout_ratio": {
+        "point": 1.494191542100645,
+        "ci_low": 1.2482762079138794,
+        "ci_high": 1.8799337763818795,
+        "n_rows": 128,
+        "n_clusters": 128,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "matched_lhat": {
+        "n": 128,
+        "geo_speedup": {
+          "point": 1.7067340730185718,
+          "ci_low": 1.4802302833848031,
+          "ci_high": 2.0450663315106654,
+          "n_rows": 128,
+          "n_clusters": 128,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      },
+      "without_lhat": {
+        "n": 0,
+        "geo_speedup": null
+      }
+    },
+    "neurocard_raw->lpbound_est": {
+      "n": 146,
+      "plans_differ": 138,
+      "censored_base": 4,
+      "censored_policy": 3,
+      "n_cout_undefined": 0,
+      "geo_speedup": {
+        "point": 1.3926703208246534,
+        "ci_low": 1.2365232985119867,
+        "ci_high": 1.608500086838402,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "total_ratio": {
+        "point": 1.2954930272739322,
+        "ci_low": 1.0326182871002987,
+        "ci_high": 1.9813135918342417,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_faster": {
+        "point": 0.6027397260273972,
+        "ci_low": 0.5205479452054794,
+        "ci_high": 0.678082191780822,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_slower": {
+        "point": 0.136986301369863,
+        "ci_low": 0.0821917808219178,
+        "ci_high": 0.19863013698630136,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "geo_cout_ratio": {
+        "point": 1.3631380666134432,
+        "ci_low": 1.1359010342066655,
+        "ci_high": 1.697960006523531,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "matched_lhat": {
+        "n": 128,
+        "geo_speedup": {
+          "point": 1.4085996893777855,
+          "ci_low": 1.2400947265076265,
+          "ci_high": 1.6552994696608705,
+          "n_rows": 128,
+          "n_clusters": 128,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      },
+      "without_lhat": {
+        "n": 18,
+        "geo_speedup": {
+          "point": 1.2844719895476637,
+          "ci_low": 0.9734794351075872,
+          "ci_high": 1.9634783759913295,
+          "n_rows": 18,
+          "n_clusters": 18,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      }
+    },
+    "native->truth": {
+      "n": 146,
+      "plans_differ": 94,
+      "censored_base": 3,
+      "censored_policy": 3,
+      "n_cout_undefined": 3,
+      "geo_speedup": {
+        "point": 1.3371674007101264,
+        "ci_low": 1.2210233448416088,
+        "ci_high": 1.4998533733345916,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "total_ratio": {
+        "point": 1.1150797036009044,
+        "ci_low": 1.038167340132481,
+        "ci_high": 1.2933182888876875,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_faster": {
+        "point": 0.4315068493150685,
+        "ci_low": 0.3561643835616438,
+        "ci_high": 0.5136986301369864,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_slower": {
+        "point": 0.00684931506849315,
+        "ci_low": 0.0,
+        "ci_high": 0.02054794520547945,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "geo_cout_ratio": {
+        "point": 1.1997487136252167,
+        "ci_low": 1.0755449414856568,
+        "ci_high": 1.3990747975573856,
+        "n_rows": 143,
+        "n_clusters": 143,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "matched_lhat": {
+        "n": 128,
+        "geo_speedup": {
+          "point": 1.3041926905199486,
+          "ci_low": 1.1825462483803595,
+          "ci_high": 1.488486582846457,
+          "n_rows": 128,
+          "n_clusters": 128,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      },
+      "without_lhat": {
+        "n": 18,
+        "geo_speedup": {
+          "point": 1.596977509462937,
+          "ci_low": 1.2976792114441347,
+          "ci_high": 2.020463808463888,
+          "n_rows": 18,
+          "n_clusters": 18,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      }
+    },
+    "truth->lhat_est": {
+      "n": 128,
+      "plans_differ": 10,
+      "censored_base": 1,
+      "censored_policy": 1,
+      "n_cout_undefined": 0,
+      "geo_speedup": {
+        "point": 0.9963168917063013,
+        "ci_low": 0.9866506805226565,
+        "ci_high": 1.0058376482084115,
+        "n_rows": 128,
+        "n_clusters": 128,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "total_ratio": {
+        "point": 1.000326173323567,
+        "ci_low": 0.999240424160282,
+        "ci_high": 1.0024581407737707,
+        "n_rows": 128,
+        "n_clusters": 128,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_faster": {
+        "point": 0.015625,
+        "ci_low": 0.0,
+        "ci_high": 0.0390625,
+        "n_rows": 128,
+        "n_clusters": 128,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_slower": {
+        "point": 0.03125,
+        "ci_low": 0.0078125,
+        "ci_high": 0.0625,
+        "n_rows": 128,
+        "n_clusters": 128,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "geo_cout_ratio": {
+        "point": 1.005442880821265,
+        "ci_low": 0.9805154956123726,
+        "ci_high": 1.0370729826209242,
+        "n_rows": 128,
+        "n_clusters": 128,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "matched_lhat": {
+        "n": 128,
+        "geo_speedup": {
+          "point": 0.9963168917063013,
+          "ci_low": 0.9866506805226565,
+          "ci_high": 1.0058376482084115,
+          "n_rows": 128,
+          "n_clusters": 128,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      },
+      "without_lhat": {
+        "n": 0,
+        "geo_speedup": null
+      }
+    },
+    "truth->lpbound_est": {
+      "n": 146,
+      "plans_differ": 86,
+      "censored_base": 3,
+      "censored_policy": 3,
+      "n_cout_undefined": 0,
+      "geo_speedup": {
+        "point": 0.81344801762478,
+        "ci_low": 0.7648191356499231,
+        "ci_high": 0.8625963295910691,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "total_ratio": {
+        "point": 0.9241856226426085,
+        "ci_low": 0.8074932810344212,
+        "ci_high": 0.9755895535858772,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_faster": {
+        "point": 0.03424657534246575,
+        "ci_low": 0.00684931506849315,
+        "ci_high": 0.0684931506849315,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "share_slower": {
+        "point": 0.4383561643835616,
+        "ci_low": 0.3561643835616438,
+        "ci_high": 0.5205479452054794,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "geo_cout_ratio": {
+        "point": 0.8932868232854891,
+        "ci_low": 0.8147162212892446,
+        "ci_high": 0.9649129446242324,
+        "n_rows": 146,
+        "n_clusters": 146,
+        "replicates": 10000,
+        "replicates_dropped": 0
+      },
+      "matched_lhat": {
+        "n": 128,
+        "geo_speedup": {
+          "point": 0.8222790453214708,
+          "ci_low": 0.7695093752012011,
+          "ci_high": 0.8762088290539073,
+          "n_rows": 128,
+          "n_clusters": 128,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      },
+      "without_lhat": {
+        "n": 18,
+        "geo_speedup": {
+          "point": 0.7533257863272566,
+          "ci_low": 0.6329311736143532,
+          "ci_high": 0.8769415748889098,
+          "n_rows": 18,
+          "n_clusters": 18,
+          "replicates": 10000,
+          "replicates_dropped": 0
+        }
+      }
+    }
+  }
+}

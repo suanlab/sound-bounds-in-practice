@@ -16,6 +16,7 @@ frozen predictions and the pre-registration record those paths.
 | `docs/vldb_2027/PREDICTIONS_PG16*.md` | predictions frozen for the PostgreSQL 16 replication and how each fared; results in `results/pg_injection/pg16*/` |
 | `docs/vldb_2027/PREDICTIONS_S3.md`, `S3_DESIGN.json` | the registered six-block re-measurement of the small runtime effects and the sampling cost (hashes in `PREDICTIONS_S3.sha256`); results and table in `results/pg_injection/s3/` (`s3_summary.json`, `S3_TABLE.md`) |
 | `results/pg_injection/learned/registered/PREREG.md`, `../RESULTS.md` | the registered run of four learned estimators on STATS-CEB (Section 6.4, Table 9): predictions, the scripts as executed (hashes in `PREREG.sha256`), and how each prediction fared |
+| `results/pg_injection/b1/registered/PREREG.md`, `../RESULTS.md` | the registered re-run on a second host (abstract, Sections 6.4 and 8.3): six blocks and five passes of the learned-estimator run, thresholds, driver and pooling script as executed, raw runs in `runs/` (the pass files carry planner row estimates derived from Han et al.'s estimates, as the learned run file does) |
 | `results/plan_certificate/observable/RESULTS.md` | certificates under a non-emptiness premise that needs no ground truth (Section 5.3) |
 | `docs/vldb_2027/REPRODUCE.md`, `REVISION_EXPERIMENTS.md` | landing page for reproducing this version; analyses added in revision |
 | `experiments/pg_injection/joinrel_log/`, `docker16/` | the extension that reads PostgreSQL's in-context sub-plan estimates on a stock server, and the PostgreSQL 16 image |

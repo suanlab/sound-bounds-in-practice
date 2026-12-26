@@ -51,6 +51,214 @@ def tex_ci(entry: dict[str, Any]) -> str:
     )
 
 
+B1 = Path("results/pg_injection/b1")
+S3 = Path("results/pg_injection/s3")
+
+
+def _points(node: Any, prefix: str = "") -> dict[str, float]:
+    """Every bootstrap point estimate in a nested summary, by path."""
+    out: dict[str, float] = {}
+    if isinstance(node, dict):
+        for key, value in node.items():
+            if isinstance(value, dict) and "point" in value:
+                out[prefix + key] = float(value["point"])
+            else:
+                out.update(_points(value, f"{prefix}{key}/"))
+    return out
+
+
+def _pct_up(dev: float) -> str:
+    """A relative deviation as a percentage, rounded up to one decimal."""
+    return f"{math.ceil(dev * 1000 - 1e-9) / 10:.1f}"
+
+
+def b1_checks(
+    paper: str,
+    first_run: list[dict[str, Any]],
+    first_summary: dict[str, Any],
+    first_judge: dict[str, Any],
+) -> tuple[int, list[str]]:
+    """The second-host re-run (B1): recompute what the text says about it."""
+    failures: list[str] = []
+    n_checks = 0
+
+    def check(name: str, needle: str) -> None:
+        nonlocal n_checks
+        n_checks += 1
+        if norm(needle) in paper:
+            logger.info("ok   %-34s %r", name, needle)
+        else:
+            logger.info("MISS %-34s %r", name, needle)
+            failures.append(name)
+
+    def require(name: str, condition: bool) -> None:
+        nonlocal n_checks
+        n_checks += 1
+        if condition:
+            logger.info("ok   %s (data condition)", name)
+        else:
+            logger.info("FAIL %s (data condition)", name)
+            failures.append(name)
+
+    def geo(e: dict[str, Any]) -> float:
+        return float(e["geo_speedup"]["point"])
+
+    blocks = json.loads((B1 / "a_summary.json").read_text())
+    blocks_first = json.loads((S3 / "s3_summary.json").read_text())
+    pooled = json.loads((B1 / "b_summary_pooled.json").read_text())["pairs"]
+    passes = [
+        json.loads((B1 / f"b_summary_pass_{i}.json").read_text())["pairs"]
+        for i in range(1, 6)
+    ]
+    judge = _points(json.loads((B1 / "b_judge_pooled.json").read_text())["all"])
+    judge_first = _points(first_judge["all"])
+    first = first_summary["pairs"]
+    comp, comp_first = blocks["comparisons"], blocks_first["comparisons"]
+
+    # every ratio against the first host's: blocks, summary pairs, native-relative pairs
+    devs = [abs(comp[k]["pooled"] / comp_first[k]["pooled"] - 1) for k in comp]
+    devs += [abs(geo(pooled[k]) / geo(first[k]) - 1) for k in first]
+    devs += [abs(judge[k] / judge_first[k] - 1) for k in judge_first]
+    require("b1 same comparisons on both hosts", set(comp) == set(comp_first))
+    require("b1 same pairs on both hosts", set(pooled) == set(first))
+    check(
+        "b1 abstract agreement",
+        f"lightly loaded host gave every ratio within {_pct_up(max(devs))}\\%",
+    )
+    check(
+        "b1 limitations agreement",
+        f"every ratio lies within {_pct_up(max(devs))}\\% of the first host's",
+    )
+    table = [
+        f"{s}_raw->{t}"
+        for s in ("neurocard", "flat", "deepdb", "bayescard", "native")
+        for t in (f"{s}_upper", f"{s}_lower", "truth")
+    ]
+    table_dev = max(abs(geo(pooled[k]) / geo(first[k]) - 1) for k in table)
+    check(
+        "b1 table agreement",
+        f"give every ratio of Table~\\ref{{tab:learned}} within {_pct_up(table_dev)}\\%",
+    )
+    spread = max(
+        max(geo(p[k]) for p in passes) / min(geo(p[k]) for p in passes) - 1
+        for k in first
+    )
+    check(
+        "b1 pass spread",
+        f"the five passes within {_pct_up(spread)}\\% of one another",
+    )
+
+    # load at query start on the second host
+    pass_rows = [
+        [
+            json.loads(line)
+            for line in (B1 / "runs" / f"pass_{i}.jsonl").read_text().splitlines()
+            if line.strip()
+        ]
+        for i in range(1, 6)
+    ]
+    block_rows = [
+        json.loads(line)
+        for i in range(1, 7)
+        for line in (B1 / "runs" / f"block_{i}.jsonl").read_text().splitlines()
+        if line.strip()
+    ]
+    loads = [r["loadavg_1m_start"] for rows in pass_rows for r in rows]
+    loads += [r["loadavg_1m_start"] for r in block_rows if "loadavg_1m_start" in r]
+    check("b1 load", f"load at query start at most {max(loads):.1f};")
+    require("b1 no start load above 8", max(loads) <= 8.0)
+    require("b1 five complete passes", [len(r) for r in pass_rows] == [146] * 5)
+    require("b1 six valid blocks", blocks["valid_blocks"] == [1, 2, 3, 4, 5, 6])
+    require(
+        "b1 same plans on both hosts",
+        all(
+            a["policy_plan"] == b["policy_plan"]
+            for rows in pass_rows
+            for a, b in zip(first_run, rows, strict=True)
+        ),
+    )
+    check(
+        "b1 drift",
+        f"varied by ${blocks['native_raw_median_max_over_min']:.2f}\\times$ over "
+        f"blocks in the median, against "
+        f"${blocks_first['native_raw_median_max_over_min']:.2f}\\times$",
+    )
+
+    # the eleven registered thresholds
+    def low(pair: str) -> float:
+        return float(pooled[pair]["geo_speedup"]["ci_low"])
+
+    others = ("flat", "deepdb", "bayescard")
+    lead = json.loads((B1 / "b_judge_pooled.json").read_text())["all"]
+    lead_b = next(v for k, v in _walk(lead) if k.endswith("native->bayescard_bi"))
+    held = [
+        all(
+            0.95 <= comp[k]["pooled"] <= 1.10
+            for k in ("native_upper", "native_lower", "native_bi")
+        ),
+        comp["truth"]["pooled"] >= 1.15 and comp["truth"]["two_way_95"][0] > 1,
+        comp["truth"]["pooled"] > comp["bi_k2"]["pooled"] > comp["bi_k8"]["pooled"] > 1,
+        comp["certified"]["pooled"] > 1.10,
+        comp["certified_with_sampling"]["pooled"] < 1,
+        geo(pooled["neurocard_raw->neurocard_upper"]) >= 1.20
+        and low("neurocard_raw->neurocard_upper") > 1,
+        all(0.97 <= geo(pooled[f"{s}_raw->{s}_upper"]) <= 1.05 for s in others),
+        all(geo(pooled[f"{s}_raw->{s}_lower"]) > 1 for s in others)
+        and sum(low(f"{s}_raw->{s}_lower") > 1 for s in others) >= 2,
+        1.20 <= geo(pooled["native->truth"]) <= 1.50,
+        lead_b["point"] > 1.10 and lead_b["ci_low"] > 1,
+        all(
+            sum(geo(p[k]) > 1 for p in passes) >= 4
+            for k in ["neurocard_raw->neurocard_upper"]
+            + [f"{s}_raw->{s}_lower" for s in others]
+        ),
+    ]
+    require("b1 eleven thresholds hold", len(held) == 11 and all(held))
+    check(
+        "b1 thresholds text",
+        "eleven thresholds registered from the first host's values. All held",
+    )
+
+    # the quiet-start split of Section 6.4 on the second host (pooled passes)
+    pooled_rows = {
+        int(r["query_id"]): r
+        for r in map(json.loads, (B1 / "pooled.jsonl").read_text().splitlines())
+    }
+    quiet = [int(r["query_id"]) for r in first_run if r["loadavg_1m_start"] <= 30]
+    rest = [q for q in pooled_rows if q not in set(quiet)]
+
+    def split(ids: list[int], base: str, policy: str) -> float:
+        logs = [
+            math.log(
+                pooled_rows[q]["plan_ms"][pooled_rows[q]["policy_plan"][base]]
+                / pooled_rows[q]["plan_ms"][pooled_rows[q]["policy_plan"][policy]]
+            )
+            for q in ids
+        ]
+        return math.exp(sum(logs) / len(logs))
+
+    check(
+        "b1 split",
+        f"the same split (${split(quiet, 'flat_raw', 'flat_lower'):.2f}\\times$, "
+        f"${split(quiet, 'native', 'deepdb_bi'):.2f}\\times$ on those {len(quiet)} queries; "
+        f"${split(rest, 'flat_raw', 'flat_lower'):.2f}\\times$, "
+        f"${split(rest, 'native', 'deepdb_bi'):.2f}\\times$ on the other {len(rest)})",
+    )
+    return n_checks, failures
+
+
+def _walk(node: Any, prefix: str = "") -> list[tuple[str, dict[str, Any]]]:
+    """Every bootstrap entry in a nested summary, with its path."""
+    out: list[tuple[str, dict[str, Any]]] = []
+    if isinstance(node, dict):
+        for key, value in node.items():
+            if isinstance(value, dict) and "point" in value:
+                out.append((prefix + key, value))
+            else:
+                out.extend(_walk(value, f"{prefix}{key}/"))
+    return out
+
+
 def r8_checks(tex: str) -> tuple[int, list[str]]:
     """Run every r8 check on a LaTeX source; return (number of checks, failures)."""
     paper = norm(tex)
@@ -305,12 +513,20 @@ def r8_checks(tex: str) -> tuple[int, list[str]]:
         {"cert_observable_stats_r010", "cert_observable_joblight_r010"} <= set(a5),
     )
 
+    # --- B1 (r10): the registered re-run on a second host
+    b1_n, b1_failures = b1_checks(paper, records, summary, judge)
+    n_checks += b1_n
+    failures.extend(b1_failures)
+
     # --- the tag named in the text
     require(
-        "tag r9 named twice, earlier tags nowhere",
-        paper.count("pvldb2027-submission-r9") == 2
-        and "pvldb2027-submission-r7" not in paper
-        and "pvldb2027-submission-r8" not in paper,
+        "tag r10 named twice, earlier tags nowhere",
+        paper.count("pvldb2027-submission-r10") == 2
+        and all(
+            f"pvldb2027-submission-r{k}}}" not in tex
+            and f"pvldb2027-submission-r{k}," not in tex
+            for k in (7, 8, 9)
+        ),
     )
 
     return n_checks, failures

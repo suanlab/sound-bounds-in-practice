@@ -1,0 +1,35 @@
+[2026-12-25 15:02:08 KST] server restarted, pid 2152580, affinity 2-27
+[2026-12-25 15:02:08 KST] pass_1 started, load 2.36 2.59 2.89
+[2026-12-25 21:03:56 KST] pass_1 done, load 2.47 2.93 3.71
+[2026-12-25 21:13:57 KST] server restarted, pid 2593558, affinity 2-27
+[2026-12-25 21:13:57 KST] block_1 started, load 1.77 1.83 2.70
+[2026-12-25 22:08:27 KST] block_1 done, load 3.70 3.20 2.96
+[2026-12-25 22:18:27 KST] server restarted, pid 3309558, affinity 2-27
+[2026-12-25 22:18:27 KST] block_2 started, load 2.61 2.44 2.58
+[2026-12-25 23:12:53 KST] block_2 done, load 3.95 4.08 3.70
+[2026-12-25 23:22:53 KST] server restarted, pid 4124133, affinity 2-27
+[2026-12-25 23:22:53 KST] pass_2 started, load 6.52 5.51 4.44
+[2026-12-26 05:28:48 KST] pass_2 done, load 4.15 3.95 3.62
+[2026-12-26 05:38:48 KST] server restarted, pid 517112, affinity 2-27
+[2026-12-26 05:38:48 KST] block_3 started, load 3.40 3.63 3.58
+[2026-12-26 06:33:36 KST] block_3 done, load 3.10 3.33 3.76
+[2026-12-26 06:43:37 KST] server restarted, pid 1340926, affinity 2-27
+[2026-12-26 06:43:37 KST] block_4 started, load 2.08 2.25 2.92
+[2026-12-26 07:37:57 KST] block_4 done, load 3.26 3.01 3.05
+[2026-12-26 07:47:57 KST] server restarted, pid 2159005, affinity 2-27
+[2026-12-26 07:47:57 KST] pass_3 started, load 1.87 2.13 2.57
+[2026-12-26 13:52:03 KST] pass_3 done, load 4.09 3.50 3.33
+[2026-12-26 14:02:04 KST] server restarted, pid 2721602, affinity 2-27
+[2026-12-26 14:02:04 KST] block_5 started, load 2.20 2.34 2.76
+[2026-12-26 14:57:16 KST] block_5 done, load 3.89 4.79 4.83
+[2026-12-26 15:07:16 KST] server restarted, pid 3550549, affinity 2-27
+[2026-12-26 15:07:16 KST] block_6 started, load 4.45 4.03 4.30
+[2026-12-26 16:01:47 KST] block_6 done, load 3.31 3.65 4.66
+[2026-12-26 16:11:47 KST] server restarted, pid 177084, affinity 2-27
+[2026-12-26 16:11:47 KST] pass_4 started, load 2.99 2.75 3.61
+[2026-12-26 22:16:53 KST] pass_4 done, load 3.12 3.10 3.26
+[2026-12-26 22:26:54 KST] server restarted, pid 682508, affinity 2-27
+[2026-12-26 22:26:54 KST] pass_5 started, load 2.28 2.14 2.65
+[2026-12-27 04:29:02 KST] pass_5 done, load 3.26 3.65 4.25
+[2026-12-27 04:29:02 KST] B1 driver finished
+[2026-12-27 04:29:02 KST] B1 driver exit (status 0)

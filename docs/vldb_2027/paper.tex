@@ -21,7 +21,7 @@
 
 \renewcommand\vldbdoi{XX.XX/XXX.XX}
 \renewcommand\vldbpages{XXX-XXX}
-\renewcommand\vldbavailabilityurl{https://github.com/suanlab/sound-bounds-in-practice/tree/pvldb2027-submission-r9}
+\renewcommand\vldbavailabilityurl{https://github.com/suanlab/sound-bounds-in-practice/tree/pvldb2027-submission-r10}
 
 \usepackage{booktabs}
 \setlength{\emergencystretch}{2em}
@@ -81,8 +81,10 @@ estimators on STATS-CEB, the upper guard speeds up only NeuroCard's plans
 ($1.38\times$) and the floor the other three's ($1.05$--$1.08\times$). For our
 PostgreSQL 13.1 instance's estimates guards change little
 ($1.01$--$1.09\times$): the bracket sees their errors but is too wide.
-Most plan-level analyses are post hoc and each timing comes from
-one run on a shared host; the small effects held in six registered blocks.
+Most plan-level analyses are post hoc and the main runs are single runs on a
+shared host; the small effects held in six registered blocks, and a registered
+re-run of the blocks and the learned estimators on a second, lightly loaded
+host gave every ratio within 2.4\%.
 On held-out JOB-range queries, a pre-registered test confirms four of five
 testable predictions, on after-execution certificates and plan changes. We
 release the harness and measurements and report our pipeline's defects.
@@ -1062,11 +1064,16 @@ published estimates: guarded BayesCard, FLAT and DeepDB plans are
 $1.26\times$ [1.16, 1.41], $1.16\times$ [1.07, 1.27] and $1.11\times$
 [1.03, 1.23] faster than native (NeuroCard $1.07\times$ [0.99, 1.18]),
 BayesCard's mostly through its raw estimates ($1.17\times$ [1.06, 1.31]).
-Post-hoc checks leave only BayesCard's lead robust: in true $C_{out}$ the
+Post-hoc, only BayesCard's lead is clear in join work: in true $C_{out}$ the
 three leads are $1.15\times$ [1.04, 1.33], $1.09\times$ [1.00, 1.22] and
-$1.08\times$ [0.99, 1.22], and on the 103 queries started at a load of at
+$1.08\times$ [0.99, 1.22]; on the 103 queries started at a load of at
 most 30 (four queries ended above 60, at most 71.8), FLAT's floor
-($1.02\times$) and DeepDB's lead ($1.04\times$) are within noise. Re-capping
+($1.02\times$) and DeepDB's lead ($1.04\times$) are within noise, but load is
+not the cause: five registered passes on a second host with no start load
+above 8 (Section~\ref{sec:limitations}) give every ratio of
+Table~\ref{tab:learned} within 1.4\% and the same split ($1.02\times$,
+$1.03\times$ on those 103 queries; $1.15\times$, $1.33\times$ on the
+other 43). Re-capping
 at 60\,s or dropping the six queries with a timeout moves no figure by more
 than 0.05.
 
@@ -1236,14 +1243,13 @@ STATS-CEB estimates, a bracket within $2\times$ of the truth recovered 71\% of
 the headroom and one within $8\times$ 36\%, against 23\% for today's (a
 synthetic, post-hoc experiment, Section~\ref{sec:execution}).
 \emph{For deploying a guard,} measure the headroom to the true sizes first; no
-guard's geometric mean exceeded it here (a reference, not a bound), and for PostgreSQL's own
+guard's geometric mean exceeded it here, and for PostgreSQL's own
 estimates in our configuration it was $1.35\times$ on STATS-CEB and
 $1.12\times$ on JOB-light, of which the sound guards recovered little. Where the estimator's
 errors fall on both sides, pair the upper bound with a floor.
 \emph{For using a sample,} plan on $\hat L$ rather than flooring with $L$ where
 the sample finishes, budget for the sub-plans where it does not, and sample
-only the sub-plans that decide the plan (Section~\ref{sec:certificates}):
-sampling them all usually costs more than the query.
+only the sub-plans that decide the plan (Section~\ref{sec:certificates}).
 \emph{For certifying plans,} report the share of queries where the choice
 matters, and pair the bracket with a lower bound; after execution the plan's
 own exact sizes serve as one.
@@ -1258,9 +1264,6 @@ truth exposed it, and every count is now checked against the artifact and, in
 this paper, against PostgreSQL (2{,}510 of 2{,}510). The same defect in our
 degree statistics kept the max-degree bound sound but loosened it up to
 $412\times$.
-\emph{Measure cost in an engine.} The sampled lower bound costs $0.33\times$ the
-exact count inside PostgreSQL and $0.66\times$ in our single-threaded Python
-counter; the latter led us to call it ``never cheap''.
 \emph{Check that a hint is obeyed.} Our first execution of certified plans
 used \texttt{pg\_hint\_plan}'s \texttt{Leading} hint, which our patched
 PostgreSQL reported as used but did not follow; the plans it ran were not the
@@ -1280,14 +1283,20 @@ The execution results come from one engine, PostgreSQL, in two versions (13.1
 throughout; 16 for the STATS-CEB execution of Section~\ref{sec:pg16}, with its
 own statistics and an 8\,GB cap on temporary files), two benchmarks and a shared
 host, in one run per benchmark and version.
-To measure run-to-run variation we re-ran 61 STATS-CEB queries on 13.1 (21 certified
-where the choice matters, 40 drawn by stratum) in six blocks hours
+To measure run-to-run variation we re-ran 61 STATS-CEB queries on 13.1 in six blocks hours
 apart, restarting the server and randomizing the plan order in every round,
 with predictions registered beforehand: a block's native plans ran up to
 $1.25\times$ slower than their mean over blocks, yet all six predictions held
 and every ratio stayed within 6\% of the main run on the same queries (both guards $1.04\times$, true
 sizes $1.31\times$, certified plans $1.37\times$, or $0.35\times$ with same-block
-sampling; supplement). The load gate checks a query's start only (on PostgreSQL 13.1 the
+sampling; supplement). We then repeated the blocks and, five times, the
+learned-estimator run on a second host (load at query start at most 8.0; the
+same binaries and a physical copy of the cluster, hence the same plans), with
+eleven thresholds registered from the first host's values. All held: every
+ratio lies within 2.4\% of the first host's, the five passes within 0.5\% of
+one another, and a query's native time varied by $1.04\times$ over blocks in
+the median, against $1.36\times$; the intervals, which reflect the spread
+over queries, did not narrow. The load gate checks a query's start only (on PostgreSQL 13.1 the
 highest start load was 59.8; two STATS-CEB queries ended above 60, at most
 64.8), and plans cut off at
 300\,s (on 13.1, 25 on STATS-CEB; 11 on JOB-light, all of one query on which
@@ -1306,7 +1315,7 @@ estimators are those of the LpBound artifact at its configuration and, in
 Section~\ref{sec:learned}, the estimates Han et al.\ published, reduced to one
 value per sub-plan; we trained none, the published PostgreSQL estimates differ
 from our instance's, and FactorJoin could be executed on JOB-light only. The
-learned-estimator run is one run on one benchmark; of its five predictions two
+learned-estimator run covers one benchmark; of its five predictions two
 failed and one held for two sources of four. The
 plan-certificate analysis uses $C_{out}$ and left-deep orders, defines
 connected prefixes by explicit join predicates on STATS-CEB but by the
@@ -1349,8 +1358,7 @@ estimator changes little for PostgreSQL's own: the bracket sees most of its
 large errors but is too wide to move enough plans. For learned
 estimators the guards followed the direction of error, and guarded BayesCard
 plans beat PostgreSQL's own, against our prediction. A pre-registered
-held-out test confirmed that executed plans are mostly certifiable after the
-fact and that looser brackets change fewer plans. For the bound literature the
+held-out test confirmed four of five testable predictions. For the bound literature the
 consequence is to evaluate a bound against the estimator and consumer it will
 meet; for practitioners, to measure the headroom to the truth first: in
 our runs no guard recovered more on average.
@@ -1375,7 +1383,7 @@ and report, and are responsible for all content.
 \looseness=-1
 Code, results and provenance are public at
 \url{https://github.com/suanlab/sound-bounds-in-practice} (MIT licence; the
-submitted version is tagged \texttt{pvldb2027-submission-r9}, with the paper's
+submitted version is tagged \texttt{pvldb2027-submission-r10}, with the paper's
 source): the harness, every per-query result as JSON, and the
 analysis scripts.
 \texttt{docs/vldb\_2027/REPRODUCE.md} maps each number in the paper to the
@@ -1385,8 +1393,8 @@ the public STATS and IMDb data, the LpBound artifact~\cite{zhang2025lpbound}
 for estimates and truth, and the STATS-CEB benchmark's PostgreSQL
 patch~\cite{han2021cardest}; Dockerfiles for it and for PostgreSQL 16 with
 the \texttt{joinrel\_log} extension are included. Third-party code and data are referenced by commit, not redistributed, except
-an adapted Dockerfile, values from the LpBound artifact (MIT licence) and from
-Han et al.'s estimates inside our result files, and a held-out sub-plan list.
+an adapted Dockerfile, values from the LpBound artifact and
+Han et al.'s estimates in our result files, and a held-out sub-plan list.
 
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{../references}

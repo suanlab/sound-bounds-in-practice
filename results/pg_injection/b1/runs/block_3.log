@@ -1,0 +1,62 @@
+block 3 q32 (A): {'native_raw': 1274, 'native_upper': 3385, 'native_lower': 1274, 'native_bi': 3385, 'truth': 1225, 'bi_k2': 1225, 'bi_k8': 1274, 'native': 3712, 'certified': 1221} | chain True 124485 ms
+block 3 q90 (B): {'native_raw': 117, 'native_upper': 117, 'native_lower': 117, 'native_bi': 117, 'truth': 117, 'bi_k2': 117, 'bi_k8': 117, 'native': 117, 'certified': 163} | chain True 36 ms
+block 3 q33 (A): {'native_raw': 60, 'native_upper': 60, 'native_lower': 60, 'native_bi': 60, 'truth': 60, 'bi_k2': 60, 'bi_k8': 60, 'native': 60, 'certified': 17} | chain True 18378 ms
+block 3 q130 (B): {'native_raw': 126, 'native_upper': 83, 'native_lower': 126, 'native_bi': 83, 'truth': 55, 'bi_k2': 67, 'bi_k8': 126, 'native': 126} | chain False 298 ms
+block 3 q45 (B): {'native_raw': 12, 'native_upper': 12, 'native_lower': 12, 'native_bi': 12, 'truth': 9, 'bi_k2': 12, 'bi_k8': 12, 'native': 12} | chain False 42 ms
+block 3 q7 (A): {'native_raw': 66, 'native_upper': 66, 'native_lower': 66, 'native_bi': 66, 'truth': 66, 'bi_k2': 66, 'bi_k8': 66, 'native': 66, 'certified': 66} | chain True 29 ms
+block 3 q47 (B): {'native_raw': 4760, 'native_upper': 4760, 'native_lower': 4760, 'native_bi': 4760, 'truth': 3730, 'bi_k2': 3864, 'bi_k8': 4760, 'native': 4610} | chain False 785 ms
+block 3 q59 (B): {'native_raw': 8659, 'native_upper': 5856, 'native_lower': 8659, 'native_bi': 5856, 'truth': 5045, 'bi_k2': 5045, 'bi_k8': 8659, 'native': 8659} | chain False 851 ms
+block 3 q24 (A): {'native_raw': 20, 'native_upper': 20, 'native_lower': 20, 'native_bi': 20, 'truth': 20, 'bi_k2': 20, 'bi_k8': 20, 'native': 20, 'certified': 14} | chain True 10 ms
+block 3 q85 (B): {'native_raw': 804, 'native_upper': 804, 'native_lower': 804, 'native_bi': 804, 'truth': 804, 'bi_k2': 804, 'bi_k8': 804, 'native': 804, 'certified': 788} | chain True 77 ms
+block 3 q86 (B): {'native_raw': 187, 'native_upper': 179, 'native_lower': 187, 'native_bi': 179, 'truth': 113, 'bi_k2': 179, 'bi_k8': 187, 'native': 187} | chain False 203 ms
+block 3 q8 (A): {'native_raw': 135, 'native_upper': 135, 'native_lower': 135, 'native_bi': 135, 'truth': 135, 'bi_k2': 135, 'bi_k8': 135, 'native': 135, 'certified': 135} | chain True 22 ms
+block 3 q112 (B): {'native_raw': 384, 'native_upper': 384, 'native_lower': 384, 'native_bi': 384, 'truth': 240, 'bi_k2': 384, 'bi_k8': 384, 'native': 384} | chain False 282 ms
+block 3 q9 (B): {'native_raw': 129, 'native_upper': 129, 'native_lower': 129, 'native_bi': 129, 'truth': 129, 'bi_k2': 129, 'bi_k8': 129, 'native': 129} | chain False 100 ms
+block 3 q114 (B): {'native_raw': 1332, 'native_upper': 1422, 'native_lower': 1332, 'native_bi': 1422, 'truth': 1221, 'bi_k2': 1446, 'bi_k8': 1446, 'native': 1332, 'certified': 1251} | chain True 157 ms
+block 3 q14 (A): {'native_raw': 14, 'native_upper': 14, 'native_lower': 14, 'native_bi': 14, 'truth': 14, 'bi_k2': 14, 'bi_k8': 14, 'native': 14, 'certified': 14} | chain True 23 ms
+block 3 q44 (A): {'native_raw': 510, 'native_upper': 510, 'native_lower': 510, 'native_bi': 510, 'truth': 188, 'bi_k2': 188, 'bi_k8': 184, 'native': 510, 'certified': 226} | chain True 1035 ms
+block 3 q131 (B): {'native_raw': 1305, 'native_upper': 1305, 'native_lower': 1305, 'native_bi': 1305, 'truth': 432, 'bi_k2': 1010, 'bi_k8': 1305, 'native': 1305} | chain False 117 ms
+block 3 q6 (B): {'native_raw': 146, 'native_upper': 146, 'native_lower': 146, 'native_bi': 146, 'truth': 146, 'bi_k2': 146, 'bi_k8': 146, 'native': 146}
+block 3 q100 (B): {'native_raw': 95, 'native_upper': 95, 'native_lower': 95, 'native_bi': 95, 'truth': 128, 'bi_k2': 95, 'bi_k8': 95, 'native': 95} | chain False 145 ms
+block 3 q138 (A): {'native_raw': 3493, 'native_upper': 3493, 'native_lower': 1471, 'native_bi': 1471, 'truth': 1108, 'bi_k2': 1108, 'bi_k8': 1471, 'native': 3493, 'certified': 1471} | chain True 3150 ms
+block 3 q115 (B): {'native_raw': 3068, 'native_upper': 2671, 'native_lower': 3068, 'native_bi': 2671, 'truth': 2671, 'bi_k2': 2712, 'bi_k8': 2712, 'native': 3068, 'certified': 2712} | chain True 329 ms
+block 3 q75 (B): {'native_raw': 469, 'native_upper': 469, 'native_lower': 469, 'native_bi': 469, 'truth': 484, 'bi_k2': 454, 'bi_k8': 469, 'native': 469} | chain False 247 ms
+block 3 q104 (B): {'native_raw': 3210, 'native_upper': 3210, 'native_lower': 3210, 'native_bi': 3210, 'truth': 1158, 'bi_k2': 3210, 'bi_k8': 3210, 'native': 3210, 'certified': 791} | chain True 352 ms
+block 3 q83 (B): {'native_raw': 223, 'native_upper': 223, 'native_lower': 223, 'native_bi': 223, 'truth': 223, 'bi_k2': 223, 'bi_k8': 223, 'native': 223, 'certified': 225} | chain True 49 ms
+block 3 q72 (B): {'native_raw': 374, 'native_upper': 374, 'native_lower': 374, 'native_bi': 374, 'truth': 374, 'bi_k2': 374, 'bi_k8': 374, 'native': 374} | chain False 82 ms
+block 3 q105 (B): {'native_raw': 15624, 'native_upper': 15624, 'native_lower': 15624, 'native_bi': 15624, 'truth': 12481, 'bi_k2': 15624, 'bi_k8': 15624, 'native': 15624} | chain False 1464 ms
+block 3 q66 (B): {'native_raw': 397, 'native_upper': 397, 'native_lower': 397, 'native_bi': 397, 'truth': 139, 'bi_k2': 139, 'bi_k8': 299, 'native': 397} | chain False 341 ms
+block 3 q135 (A): {'native_raw': 213269, 'native_upper': 213269, 'native_lower': 213269, 'native_bi': 213269, 'truth': 120953, 'bi_k2': 213269, 'bi_k8': 213269, 'native': 213269, 'certified': 132831} | chain True 15374 ms
+block 3 q13 (B): {'native_raw': 46, 'native_upper': 46, 'native_lower': 46, 'native_bi': 46, 'truth': 46, 'bi_k2': 46, 'bi_k8': 46, 'native': 46, 'certified': 44} | chain True 39 ms
+block 3 q116 (B): {'native_raw': 248, 'native_upper': 248, 'native_lower': 248, 'native_bi': 248, 'truth': 99, 'bi_k2': 104, 'bi_k8': 104, 'native': 248} | chain False 71 ms
+block 3 q118 (B): {'native_raw': 216, 'native_upper': 216, 'native_lower': 216, 'native_bi': 216, 'truth': 169, 'bi_k2': 169, 'bi_k8': 216, 'native': 216} | chain False 166 ms
+block 3 q17 (A): {'native_raw': 13, 'native_upper': 13, 'native_lower': 13, 'native_bi': 13, 'truth': 13, 'bi_k2': 13, 'bi_k8': 13, 'native': 13, 'certified': 13} | chain True 54 ms
+block 3 q124 (B): {'native_raw': 498, 'native_upper': 498, 'native_lower': 498, 'native_bi': 498, 'truth': 498, 'bi_k2': 498, 'bi_k8': 498, 'native': 498, 'certified': 501} | chain True 63 ms
+block 3 q101 (B): {'native_raw': 166, 'native_upper': 166, 'native_lower': 166, 'native_bi': 166, 'truth': 166, 'bi_k2': 166, 'bi_k8': 166, 'native': 166} | chain False 207 ms
+block 3 q123 (B): {'native_raw': 9566, 'native_upper': 9566, 'native_lower': 9566, 'native_bi': 9566, 'truth': 8419, 'bi_k2': 8419, 'bi_k8': 9566, 'native': 9566, 'certified': 9124} | chain True 942 ms
+block 3 q64 (B): {'native_raw': 207, 'native_upper': 207, 'native_lower': 207, 'native_bi': 207, 'truth': 74, 'bi_k2': 74, 'bi_k8': 207, 'native': 207} | chain False 127 ms
+block 3 q92 (A): {'native_raw': 100, 'native_upper': 55, 'native_lower': 100, 'native_bi': 55, 'truth': 55, 'bi_k2': 55, 'bi_k8': 100, 'native': 100, 'certified': 55} | chain True 27 ms
+block 3 q111 (B): {'native_raw': 441, 'native_upper': 441, 'native_lower': 441, 'native_bi': 441, 'truth': 283, 'bi_k2': 441, 'bi_k8': 441, 'native': 441} | chain False 317 ms
+block 3 q21 (A): {'native_raw': 39, 'native_upper': 39, 'native_lower': 39, 'native_bi': 39, 'truth': 39, 'bi_k2': 39, 'bi_k8': 39, 'native': 39, 'certified': 39} | chain True 33 ms
+block 3 q22 (A): {'native_raw': 226, 'native_upper': 226, 'native_lower': 226, 'native_bi': 226, 'truth': 226, 'bi_k2': 226, 'bi_k8': 226, 'native': 226, 'certified': 189} | chain True 52 ms
+block 3 q49 (B): {'native_raw': 5317, 'native_upper': 5317, 'native_lower': 1918, 'native_bi': 1918, 'truth': 1283, 'bi_k2': 1283, 'bi_k8': 1918, 'native': 1993} | chain False 120442 ms
+block 3 q78 (B): {'native_raw': 68, 'native_upper': 68, 'native_lower': 68, 'native_bi': 68, 'truth': 64, 'bi_k2': 64, 'bi_k8': 68, 'native': 68} | chain False 163 ms
+block 3 q93 (B): {'native_raw': 243, 'native_upper': 243, 'native_lower': 243, 'native_bi': 243, 'truth': 243, 'bi_k2': 243, 'bi_k8': 243, 'native': 243, 'certified': 168} | chain True 82 ms
+block 3 q40 (A): {'native_raw': 36, 'native_upper': 33, 'native_lower': 36, 'native_bi': 33, 'truth': 33, 'bi_k2': 36, 'bi_k8': 36, 'native': 36, 'certified': 36} | chain True 62 ms
+block 3 q25 (B): {'native_raw': 79, 'native_upper': 79, 'native_lower': 79, 'native_bi': 79, 'truth': 79, 'bi_k2': 79, 'bi_k8': 79, 'native': 79} | chain False 125 ms
+block 3 q142 (B): {'native_raw': 19358, 'native_upper': 19358, 'native_lower': 27356, 'native_bi': 27356, 'truth': 18334, 'bi_k2': 17915, 'bi_k8': 27356, 'native': 19358} | chain False 2434 ms
+block 3 q65 (B): {'native_raw': 44, 'native_upper': 44, 'native_lower': 35, 'native_bi': 35, 'truth': 33, 'bi_k2': 34, 'bi_k8': 35, 'native': 44} | chain False 152 ms
+block 3 q2 (B): {'native_raw': 2203, 'native_upper': 2203, 'native_lower': 2203, 'native_bi': 2203, 'truth': 2203, 'bi_k2': 2203, 'bi_k8': 2203, 'native': 2203}
+block 3 q43 (A): {'native_raw': 532, 'native_upper': 532, 'native_lower': 532, 'native_bi': 532, 'truth': 532, 'bi_k2': 532, 'bi_k8': 532, 'native': 532, 'certified': 576} | chain True 1664 ms
+block 3 q71 (A): {'native_raw': 4280, 'native_upper': 4280, 'native_lower': 3786, 'native_bi': 3786, 'truth': 3746, 'bi_k2': 3908, 'bi_k8': 3786, 'native': 4280, 'certified': 3786} | chain True 1088 ms
+block 3 q19 (A): {'native_raw': 21, 'native_upper': 21, 'native_lower': 21, 'native_bi': 21, 'truth': 21, 'bi_k2': 21, 'bi_k8': 21, 'native': 21, 'certified': 21} | chain True 10 ms
+block 3 q53 (B): {'native_raw': 103, 'native_upper': 103, 'native_lower': 103, 'native_bi': 103, 'truth': 101, 'bi_k2': 103, 'bi_k8': 103, 'native': 103} | chain False 82 ms
+block 3 q12 (A): {'native_raw': 133, 'native_upper': 133, 'native_lower': 133, 'native_bi': 133, 'truth': 133, 'bi_k2': 118, 'bi_k8': 133, 'native': 133, 'certified': 133} | chain True 1580 ms
+block 3 q121 (B): {'native_raw': 741, 'native_upper': 741, 'native_lower': 741, 'native_bi': 741, 'truth': 137, 'bi_k2': 182, 'bi_k8': 741, 'native': 741} | chain False 86 ms
+block 3 q146 (B): {'native_raw': 284, 'native_upper': 284, 'native_lower': 284, 'native_bi': 284, 'truth': 284, 'bi_k2': 284, 'bi_k8': 284, 'native': 284} | chain False 420 ms
+block 3 q81 (B): {'native_raw': 67, 'native_upper': 67, 'native_lower': 67, 'native_bi': 67, 'truth': 67, 'bi_k2': 67, 'bi_k8': 67, 'native': 67, 'certified': 67} | chain True 26 ms
+block 3 q23 (A): {'native_raw': 89, 'native_upper': 89, 'native_lower': 89, 'native_bi': 89, 'truth': 89, 'bi_k2': 89, 'bi_k8': 89, 'native': 89, 'certified': 23} | chain True 23 ms
+block 3 q56 (A): {'native_raw': 1148, 'native_upper': 1148, 'native_lower': 1072, 'native_bi': 1072, 'truth': 1072, 'bi_k2': 1072, 'bi_k8': 1072, 'native': 1148, 'certified': 1484} | chain True 2943 ms
+block 3 q16 (A): {'native_raw': 53, 'native_upper': 53, 'native_lower': 53, 'native_bi': 53, 'truth': 53, 'bi_k2': 53, 'bi_k8': 53, 'native': 53, 'certified': 53} | chain True 234 ms
+block 3 q110 (B): {'native_raw': 255, 'native_upper': 255, 'native_lower': 255, 'native_bi': 255, 'truth': 199, 'bi_k2': 255, 'bi_k8': 255, 'native': 255} | chain False 257 ms
+block 3 done

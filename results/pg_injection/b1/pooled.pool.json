@@ -1,0 +1,18 @@
+{
+ "passes": [
+  "research/breakthrough/jan/b1/out/pass_1.jsonl",
+  "research/breakthrough/jan/b1/out/pass_2.jsonl",
+  "research/breakthrough/jan/b1/out/pass_3.jsonl",
+  "research/breakthrough/jan/b1/out/pass_4.jsonl",
+  "research/breakthrough/jan/b1/out/pass_5.jsonl"
+ ],
+ "n_queries_per_pass": [
+  146,
+  146,
+  146,
+  146,
+  146
+ ],
+ "n_pooled": 146,
+ "policy_plan_differs": []
+}
