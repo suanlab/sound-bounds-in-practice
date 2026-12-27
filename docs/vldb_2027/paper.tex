@@ -21,7 +21,7 @@
 
 \renewcommand\vldbdoi{XX.XX/XXX.XX}
 \renewcommand\vldbpages{XXX-XXX}
-\renewcommand\vldbavailabilityurl{https://github.com/suanlab/sound-bounds-in-practice/tree/pvldb2027-submission-r10}
+\renewcommand\vldbavailabilityurl{https://github.com/suanlab/sound-bounds-in-practice/tree/pvldb2027-submission-r11}
 
 \usepackage{booktabs}
 \setlength{\emergencystretch}{2em}
@@ -208,10 +208,12 @@ usually judged by $q$-error~\cite{moerkotte2009preventing}, which Mandarapu
 and Kunkunuru~\cite{mandarapu2026regimes} find to predict plan regret poorly.
 Larger workloads such as CEB~\cite{negi2021flowloss} and
 DSB~\cite{ding2021dsb} stress optimizers further; the LpBound artifact we
-build on covers neither, so we do not use them. Lee et
+build on covers neither, so we do not use them, nor its
+JOBjoin, group-by and subgraph-matching workloads. Lee et
 al.~\cite{lee2023analyzing} inject cardinalities of controlled accuracy into SQL
 Server to measure how plans respond, the protocol closest to our execution
-level. Comparative studies of learned
+level, and Bergmann et al.~\cite{bergmann2025elephant} analyse how
+PostgreSQL's optimizer components react to imprecise estimates. Comparative studies of learned
 estimators~\cite{wang2021ready,sun2021design,kim2022learned,chronis2024cardbench}
 and of learned
 optimizers~\cite{lehmann2024learned} evaluate the estimators themselves; we
@@ -897,7 +899,7 @@ both guards): the guard repairs the biased estimates, but no further. It
 recovers nothing for DuckDB ($1.02\times$), which underestimates; the floor does
 the reverse ($1.39\times$ for DuckDB). On our own optimizer's estimates the
 sound guards change little (upper: 23 of 146 plans change, $1.02\times$; floor
-$1.05\times$) although a $1.35\times$ headroom remains. The guards do see its
+$1.05\times$, median $1.00\times$, $1.00\times$ without its five largest ratios) although a $1.35\times$ headroom remains. The guards do see its
 errors: of the 475 sub-plans it misestimates by more than $10\times$, 404 lie
 outside the bracket. But a guard moves an estimate only to the bound, and the
 bracket is wide (on whole queries LpBound is a median $30.8\times$ above the
@@ -1290,7 +1292,8 @@ $1.25\times$ slower than their mean over blocks, yet all six predictions held
 and every ratio stayed within 6\% of the main run on the same queries (both guards $1.04\times$, true
 sizes $1.31\times$, certified plans $1.37\times$, or $0.35\times$ with same-block
 sampling; supplement). We then repeated the blocks and, five times, the
-learned-estimator run on a second host (load at query start at most 8.0; the
+learned-estimator run on a second host (two Xeon Gold 6258R; no container or memory limit, 26 logical
+cores; load at query start at most 8.0; the
 same binaries and a physical copy of the cluster, hence the same plans), with
 eleven thresholds registered from the first host's values. All held: every
 ratio lies within 2.4\% of the first host's, the five passes within 0.5\% of
@@ -1319,14 +1322,14 @@ learned-estimator run covers one benchmark; of its five predictions two
 failed and one held for two sources of four. The
 plan-certificate analysis uses $C_{out}$ and left-deep orders, defines
 connected prefixes by explicit join predicates on STATS-CEB but by the
-artifact's sub-plan list (which includes joins implied by key equalities) on
+artifact's sub-plan list on
 JOB-light, and was designed after its pre-registered predecessor failed. The analyses of
 what makes a plan certifiable, of the oracle's sampling price and of certifying
 after execution are post-hoc too, on data we had already analysed; we froze
 predictions for them, and for one analysis reported only in the supplement,
 before running them. Of the six predictions behind these post-hoc analyses, three
 failed (the sound tightening, the oracle's price and the witness floor, the
-last tested with a different $k$ than predicted; reported where they appear) and three held only in part; for the executed tightness
+last tested with a different $k$ than predicted) and three held only in part; for the executed tightness
 experiment the prediction concerned the upper guard alone, whose share of the
 headroom never reached half, and the two-sided guard we report was chosen
 afterwards. The guard funnel had no prediction. The held-out test
@@ -1336,8 +1339,7 @@ price, the witness floor and the 71\% have no confirmatory test. Our
 registrations were frozen before the measurements (with hash files, except
 the first, of Section~\ref{sec:certificates}) but not deposited with a public
 registry: the hashes fix their content, and their timing rests on our word. The sample's cost
-is charged per sub-plan, not amortized across queries, which a deployment
-might do, and the costs of selective sampling and of the certified plans with
+is charged per sub-plan, not amortized across queries, and the costs of selective sampling and of the certified plans with
 their sampling combine times from different runs, which time the same native
 plans $1.24$--$1.33\times$ apart on average (Section~\ref{sec:certificates}). The certificate computation, which compares every
 pair of left-deep orders, took a median 1.2\,ms and at most 160\,ms per query
@@ -1383,8 +1385,7 @@ and report, and are responsible for all content.
 \looseness=-1
 Code, results and provenance are public at
 \url{https://github.com/suanlab/sound-bounds-in-practice} (MIT licence; the
-submitted version is tagged \texttt{pvldb2027-submission-r10}, with the paper's
-source): the harness, every per-query result as JSON, and the
+submitted version is tagged \texttt{pvldb2027-submission-r11}): the harness, every per-query result as JSON, and the
 analysis scripts.
 \texttt{docs/vldb\_2027/REPRODUCE.md} maps each number in the paper to the
 command that produces it, and \texttt{audit\_icde\_numbers} checks the headline numbers in the

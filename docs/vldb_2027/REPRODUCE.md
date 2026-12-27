@@ -64,6 +64,12 @@ Certificates [Experiment, Analysis & Benchmark]*).
 5. **Pre-registrations and frozen predictions:** `results/pg_injection/learned/registered/PREREG.md` (learned estimators), `results/pg_injection/b1/registered/PREREG.md` (second-host re-run; analysed with `experiments.scripts.s3_analysis --dir results/pg_injection/b1/runs --output results/pg_injection/b1/a_summary.json`, `registered/pool_passes.py`, then `analyze_injection` and `learned_vs_native` on `pooled.jsonl`; the `inputs` fields of its summaries name our working paths), `docs/icde_2027/PREREGISTRATION_JOBRANGE*.md`,
    `docs/icde_2027/PREDICTIONS*.md`, `docs/vldb_2027/PREDICTIONS_PG16*.md` and `docs/vldb_2027/PREDICTIONS_S3.md`
    (with `S3_DESIGN.json`), each with its SHA-256 file. The S3 runner checks its hashes before it starts.
+   `results/pg_injection/b1/registered/harness_code.sha256` lists the 139 scripts as they stood on the second
+   host when that run was registered; checked from the repository root, 134 verify. Four are not part of
+   this supplement (`experiments/pg_injection/build/init_pgsql.sh`, a build directory, and
+   `audit_paper_numbers.py`, `build_supplement.sh`, `freeze_submission.sh`, which
+   `build_vldb_supplement.sh` excludes: the last two build and freeze an earlier manuscript), and `experiments/scripts/audit_r8_numbers.py`, the audit, was extended afterwards with the checks
+   on that run's numbers. None of the five took part in the run.
 6. **Environment:** CPython 3.10.12, `requirements-lock.txt` (sha256 prefix `9ef8f5ad30c55ded`). PostgreSQL images are
    built by `experiments/pg_injection/docker/Dockerfile` (13.1, benchmark patch, pinned `pg_hint_plan`
    commit) and `docker16/Dockerfile` (16.15, `postgresql-16-pg-hint-plan=1.6.2-1.pgdg12+1`).

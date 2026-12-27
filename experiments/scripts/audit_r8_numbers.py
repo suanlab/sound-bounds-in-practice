@@ -53,6 +53,7 @@ def tex_ci(entry: dict[str, Any]) -> str:
 
 B1 = Path("results/pg_injection/b1")
 S3 = Path("results/pg_injection/s3")
+V3 = Path("results/pg_injection/v3")
 
 
 def _points(node: Any, prefix: str = "") -> dict[str, float]:
@@ -518,14 +519,50 @@ def r8_checks(tex: str) -> tuple[int, list[str]]:
     n_checks += b1_n
     failures.extend(b1_failures)
 
+    # --- r11: how few queries carry the floor's gain on our own estimates
+    main_run = [
+        json.loads(line)
+        for line in (V3 / "stats_inject.jsonl").read_text().splitlines()
+        if line.strip()
+    ]
+    floor_pairs = [
+        (r["policy_plan"]["native_raw"], r["policy_plan"]["native_lower"], r["plan_ms"])
+        for r in main_run
+    ]
+    floor_logs = sorted(
+        math.log(max(ms[b], 1e-9) / max(ms[p], 1e-9)) for b, p, ms in floor_pairs
+    )
+    floor_median = (floor_logs[72] + floor_logs[73]) / 2
+    check(
+        "r11 floor concentration",
+        f"floor ${math.exp(sum(floor_logs) / len(floor_logs)):.2f}\\times$, "
+        f"median ${math.exp(floor_median):.2f}\\times$, "
+        f"${math.exp(sum(floor_logs[:-5]) / (len(floor_logs) - 5)):.2f}\\times$ "
+        "without its five largest ratios",
+    )
+    require(
+        "r11 floor ratios cover the 146 queries",
+        len(floor_logs) == 146 and sum(b != p for b, p, _ in floor_pairs) == 16,
+    )
+    pinning = re.search(
+        r"taskset -c (\d+)-(\d+) \S*pg_ctl",
+        (B1 / "registered" / "run_b1.sh").read_text(),
+    )
+    check(
+        "r11 second host's cores",
+        f"{int(pinning.group(2)) - int(pinning.group(1)) + 1 if pinning else 0} "
+        "logical cores",
+    )
+    check("r11 Bergmann et al. cited", "Bergmann et al.~\\cite{bergmann2025elephant}")
+
     # --- the tag named in the text
     require(
-        "tag r10 named twice, earlier tags nowhere",
-        paper.count("pvldb2027-submission-r10") == 2
+        "tag r11 named twice, earlier tags nowhere",
+        paper.count("pvldb2027-submission-r11") == 2
         and all(
             f"pvldb2027-submission-r{k}}}" not in tex
             and f"pvldb2027-submission-r{k}," not in tex
-            for k in (7, 8, 9)
+            for k in (7, 8, 9, 10)
         ),
     )
 
