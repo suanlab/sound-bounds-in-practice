@@ -548,21 +548,29 @@ def r8_checks(tex: str) -> tuple[int, list[str]]:
         r"taskset -c (\d+)-(\d+) \S*pg_ctl",
         (B1 / "registered" / "run_b1.sh").read_text(),
     )
+    threads = re.search(
+        r"\((\d+) cores, (\d+) threads\)",
+        (B1 / "registered" / "PREREG.md").read_text(),
+    )
     check(
-        "r11 second host's cores",
-        f"{int(pinning.group(2)) - int(pinning.group(1)) + 1 if pinning else 0} "
-        "logical cores",
+        "r12 second host's pinning",
+        f"server on {int(pinning.group(2)) - int(pinning.group(1)) + 1 if pinning else 0}"
+        f" of {threads.group(2) if threads else 0} threads",
+    )
+    check(
+        "r12 lower side of the bracket named",
+        "with a sample as its lower side",
     )
     check("r11 Bergmann et al. cited", "Bergmann et al.~\\cite{bergmann2025elephant}")
 
     # --- the tag named in the text
     require(
-        "tag r11 named twice, earlier tags nowhere",
-        paper.count("pvldb2027-submission-r11") == 2
+        "tag r12 named twice, earlier tags nowhere",
+        paper.count("pvldb2027-submission-r12") == 2
         and all(
             f"pvldb2027-submission-r{k}}}" not in tex
             and f"pvldb2027-submission-r{k}," not in tex
-            for k in (7, 8, 9, 10)
+            for k in (7, 8, 9, 10, 11)
         ),
     )
 

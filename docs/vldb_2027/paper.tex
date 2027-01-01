@@ -21,7 +21,7 @@
 
 \renewcommand\vldbdoi{XX.XX/XXX.XX}
 \renewcommand\vldbpages{XXX-XXX}
-\renewcommand\vldbavailabilityurl{https://github.com/suanlab/sound-bounds-in-practice/tree/pvldb2027-submission-r11}
+\renewcommand\vldbavailabilityurl{https://github.com/suanlab/sound-bounds-in-practice/tree/pvldb2027-submission-r12}
 
 \usepackage{booktabs}
 \setlength{\emergencystretch}{2em}
@@ -169,7 +169,7 @@ side, xBound~\cite{stoian2026xbound} derives provable lower bounds from
 base-table statistics, motivated by a systemic tendency of industrial systems
 to underestimate, and a demonstration checks production estimators against
 the bracket that xBound and LpBound form~\cite{stoian2026outofbounds}; we
-measure what that bracket does to plans. A sample offers both kinds of value at once: the size of
+measure what such a bracket does to plans, with a sample as its lower side. A sample offers both kinds of value at once: the size of
 the join over a sub-sampled relation is a sound lower bound, and scaled by the
 inverse rate it is the unbiased point estimate of sampling-based join
 estimation~\cite{li2016wanderjoin,zhao2018sampling,chen2017twolevel,leis2017sampling}, which
@@ -1291,10 +1291,10 @@ with predictions registered beforehand: a block's native plans ran up to
 $1.25\times$ slower than their mean over blocks, yet all six predictions held
 and every ratio stayed within 6\% of the main run on the same queries (both guards $1.04\times$, true
 sizes $1.31\times$, certified plans $1.37\times$, or $0.35\times$ with same-block
-sampling; supplement). We then repeated the blocks and, five times, the
-learned-estimator run on a second host (two Xeon Gold 6258R; no container or memory limit, 26 logical
-cores; load at query start at most 8.0; the
-same binaries and a physical copy of the cluster, hence the same plans), with
+sampling; supplement). We repeated the blocks and, five times, the
+learned-estimator run on a second host (two Xeon Gold 6258R; no container or memory limit, server on 26 of 112
+threads; load at query start at most 8.0; the
+same binaries and a physical copy of the cluster, so the same plans), with
 eleven thresholds registered from the first host's values. All held: every
 ratio lies within 2.4\% of the first host's, the five passes within 0.5\% of
 one another, and a query's native time varied by $1.04\times$ over blocks in
@@ -1385,7 +1385,7 @@ and report, and are responsible for all content.
 \looseness=-1
 Code, results and provenance are public at
 \url{https://github.com/suanlab/sound-bounds-in-practice} (MIT licence; the
-submitted version is tagged \texttt{pvldb2027-submission-r11}): the harness, every per-query result as JSON, and the
+submitted version is tagged \texttt{pvldb2027-submission-r12}): the harness, every per-query result as JSON, and the
 analysis scripts.
 \texttt{docs/vldb\_2027/REPRODUCE.md} maps each number in the paper to the
 command that produces it, and \texttt{audit\_icde\_numbers} checks the headline numbers in the
